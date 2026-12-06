@@ -45,7 +45,9 @@
     "fast-xml-parser": "^5.7.0",
     "esbuild": "^0.28.1",
     "dompurify": "^3.4.11",
-    "fflate": "^0.4.9"
+    "fflate": "^0.4.9",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.1",
