@@ -48,11 +48,11 @@
 
 body {
     background-color: var(--bg-primary);
+    /* Soft, off-center color wash; halftone dots live in body::before */
     background-image:
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 24px 24px;
-    background-position: -1px -1px;
+        radial-gradient(ellipse 70% 55% at 12% 0%, rgba(34, 211, 238, 0.10), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 95% 100%, rgba(129, 140, 248, 0.08), transparent 70%);
+    background-attachment: fixed, fixed;
     color: var(--text-primary);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     line-height: 1.6;
@@ -235,8 +235,7 @@ body {
     padding: 2rem;
     background:
         radial-gradient(circle at 20% 50%, rgba(34, 211, 238, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.07) 0%, transparent 50%),
-        var(--bg-primary);
+        radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.07) 0%, transparent 50%);
     position: relative;
     overflow: hidden;
     flex: 1;
@@ -249,11 +248,7 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 24px 24px;
-    animation: gridMove 20s linear infinite;
+    background-image: none;
 }
 
 @keyframes gridMove {
@@ -1517,12 +1512,38 @@ html {
 
 /* Light mode body with subtle texture */
 [data-theme="light"] body {
-    background-color: var(--bg-secondary);
+    /* transparent so the html background shows and body::before dots (z-index -1) stay visible */
+    background-color: transparent;
     background-image:
-        linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-    background-size: 24px 24px;
-    background-position: -1px -1px;
+        radial-gradient(ellipse 70% 55% at 12% 0%, rgba(8, 145, 178, 0.10), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 95% 100%, rgba(99, 102, 241, 0.07), transparent 70%);
+    background-attachment: fixed, fixed;
+}
+
+/* Halftone dots: big and dense near the top-left, a lighter echo bottom-right */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    --dot: 148 163 184;
+    background-image:
+        radial-gradient(circle, rgb(var(--dot) / 0.5) 1.5px, transparent 2px),
+        radial-gradient(circle, rgb(var(--dot) / 0.32) 0.8px, transparent 1.3px);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+    -webkit-mask-image:
+        radial-gradient(ellipse 75% 70% at 0% 0%, #000 0%, rgba(0, 0, 0, 0.55) 35%, transparent 75%),
+        radial-gradient(ellipse 45% 40% at 100% 100%, rgba(0, 0, 0, 0.5) 0%, transparent 75%);
+    mask-image:
+        radial-gradient(ellipse 75% 70% at 0% 0%, #000 0%, rgba(0, 0, 0, 0.55) 35%, transparent 75%),
+        radial-gradient(ellipse 45% 40% at 100% 100%, rgba(0, 0, 0, 0.5) 0%, transparent 75%);
+}
+
+[data-theme="light"] body::before {
+    --dot: 15 23 42;
+    opacity: 0.55;
 }
 
 /* Light mode adjustments */
@@ -1568,14 +1589,8 @@ body,
 
 /* Light mode hero section */
 [data-theme="light"] .hero-section {
-    background-color: var(--bg-secondary);
-    background-image:
-        radial-gradient(circle at 20% 50%, rgba(8, 145, 178, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(8, 145, 178, 0.06) 0%, transparent 50%),
-        linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
-    background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+    background-color: transparent;
+    background-image: none;
 }
 
 [data-theme="light"] .hero-section::before {
@@ -1639,12 +1654,7 @@ body,
 
 /* Light mode featured content section */
 [data-theme="light"] .featured-content {
-    background-color: var(--bg-secondary);
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-    background-size: 24px 24px, 24px 24px;
-    background-position: -1px -1px, -1px -1px;
+    background-color: transparent;
 }
 
 /* Light mode CTA section */

@@ -1990,21 +1990,11 @@
 
 /* Light Mode Styles for About Page */
 [data-theme="light"] .about-hero {
-    background-color: var(--bg-secondary);
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-    background-size: 24px 24px;
-    background-position: -1px -1px;
+    background-color: transparent;
 }
 
 [data-theme="light"] .about-section {
-    background-color: var(--bg-secondary);
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-    background-size: 24px 24px;
-    background-position: 0 0;
+    background-color: transparent;
 }
 
 /* Light mode terminal - light background */
