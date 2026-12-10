@@ -575,12 +575,7 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     .blog-post {
       min-height: 100vh;
       padding: 4rem 2rem;
-      background-color: var(--bg-primary, #0a0e27);
-      background-image:
-        linear-gradient(rgba(96, 165, 250, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(96, 165, 250, 0.03) 1px, transparent 1px);
-      background-size: 50px 50px;
-      background-position: center center;
+      background-color: transparent;
     }
 
     .blog-post-container {
@@ -1255,12 +1250,7 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
 
     /* Light mode styles */
     :global([data-theme="light"]) .blog-post {
-      background-color: var(--bg-secondary);
-      background-image:
-        linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-      background-size: 24px 24px;
-      background-position: -1px -1px;
+      background-color: transparent;
     }
 
     :global([data-theme="light"]) .breadcrumb-link {

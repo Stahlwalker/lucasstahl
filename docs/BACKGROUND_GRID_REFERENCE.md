@@ -4,7 +4,8 @@ The site's original background: a 24px checkered grid of 1px lines. Recorded her
 
 - **Last commit with this grid:** `e49342c` on `master`
 - **Replaced on branch:** `background-fix` (halftone dots)
-- **Files involved:** `astro-site/public/assets/css/dark-mode.css`, `about.css`, `blog.css`, `builds.css`, `gems.css`, plus `astro-site/src/pages/index.astro` (the ⌘ effect)
+- **Files involved:** `astro-site/public/assets/css/dark-mode.css`, `about.css`, `blog.css`, `builds.css`, `gems.css`; page-scoped styles in `astro-site/src/pages/seo.astro`, `blog/[slug].astro` and `handbook.astro`; plus `astro-site/src/pages/index.astro` (the ⌘ effect)
+- **Follow-up branch:** `background-fix-pages` covered the three page-scoped files above. The last commit with the original grid on those is `e49342c` too.
 
 ## Fastest revert
 
@@ -14,7 +15,10 @@ git checkout master -- \
   astro-site/public/assets/css/about.css \
   astro-site/public/assets/css/blog.css \
   astro-site/public/assets/css/builds.css \
-  astro-site/public/assets/css/gems.css
+  astro-site/public/assets/css/gems.css \
+  astro-site/src/pages/seo.astro \
+  "astro-site/src/pages/blog/[slug].astro" \
+  astro-site/src/pages/handbook.astro
 ```
 
 Or restore from the commit directly: `git checkout e49342c -- <same files>`.
@@ -34,6 +38,10 @@ Two 1px gradients crossed at 24px. Dark mode used white lines at 3% opacity. Lig
 | `blog.css` | `[data-theme="light"] .blog-hero`, `.blog-feed-section` | light |
 | `builds.css` | `[data-theme="light"] .builds-hero`, `.builds-section` | light |
 | `gems.css` | `[data-theme="light"] .about-hero`, `.gems-section` | light |
+| `seo.astro` (scoped) | `[data-theme="light"] .seo-hero`, `.seo-dashboard` | light |
+| `blog/[slug].astro` (scoped) | `.blog-post` — a **50px**, blue-tinted grid (`rgba(96, 165, 250, 0.03)`, `background-position: center center`) on a solid `var(--bg-primary, #0a0e27)` | dark |
+| `blog/[slug].astro` (scoped) | `[data-theme="light"] .blog-post` — the 24px black grid | light |
+| `handbook.astro` (scoped) | **no grid, on purpose.** Flat `body` override (`#1a1a1a` dark, `#f8fafc` light, both `!important`) and an opaque `.handbook-page-container` (`#1a1a1a` dark, `var(--bg-secondary)` light) | both |
 
 Dark mode only had the grid on `body` and the home hero. Every other page inherited it from `body`. Light mode repeated the grid on each page's hero and main section, each with an opaque `var(--bg-secondary)`.
 
@@ -137,6 +145,32 @@ The same block, applied to each page's hero and main section. The selectors are 
     background-position: -1px -1px;
 }
 ```
+
+### Page-scoped rules that changed on `background-fix-pages`
+
+```css
+/* blog/[slug].astro, dark */
+.blog-post {
+  background-color: var(--bg-primary, #0a0e27);
+  background-image:
+    linear-gradient(rgba(96, 165, 250, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 165, 250, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center center;
+}
+
+/* handbook.astro: the flat opt-out (dark, then light) */
+:global(body) { background-color: #1a1a1a !important; background-image: none !important; }
+:global([data-theme="light"]) body { background-color: #f8fafc !important; background-image: none !important; }
+
+/* handbook.astro: opaque container */
+.handbook-page-container { min-height: 100vh; background: #1a1a1a; color: #e4e4e7; }
+:global([data-theme="light"]) .handbook-page-container { background: var(--bg-secondary); }
+```
+
+The `seo.astro` and light-mode `.blog-post` rules are the same block shown above for the page sections (24px black grid, `var(--bg-secondary)`).
+
+**Handbook note:** its header, sidebar and content panels are opaque by design, so the dots show only in the narrow side margins on wide screens and not at all on phones. In dark mode, making the container transparent also changes the page's outer look from uniform charcoal to charcoal panels on the site's navy.
 
 ## Tied to the grid: the ⌘ effect
 
