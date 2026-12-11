@@ -11,8 +11,8 @@ import calendarImg from '../assets/images/light/Calendar.png';
 // Logo imports — Dark mode (partial)
 import resendDark from '../assets/images/dark/resend-icon.png';
 import cursorLight from '../assets/images/light/Cursor_light.png';
-import cursorLightIcon from '../assets/images/light/CUBE_2D_LIGHT.png';
-import cursorDarkIcon from '../assets/images/dark/CUBE_2D_DARK.png';
+import orcaMarkLight from '../assets/images/light/orca-mark-light.svg';
+import orcaMarkDark from '../assets/images/dark/orca-mark-dark.svg';
 import notionLight from '../assets/images/light/Notion_light.png';
 import notionIcon from '../assets/images/light/Notion-logo-icon.png';
 import slackLight from '../assets/images/light/Slack_light.png';
@@ -27,9 +27,9 @@ import executorIcon from '../assets/images/light/Executor.png';
 import obsidianImg from '../assets/images/light/obsidian.png';
 import linearMarkLight from '../assets/images/light/linear-mark-light.svg';
 import excalidrawLight from '../assets/images/light/Excalidraw_light.png';
-import warpLight from '../assets/images/light/Warp light.png';
 import figmaLight from '../assets/images/light/figma-icon-cropped.png';
-import paperLogo from '../assets/images/light/paper-logo.svg';
+import claudeDuetIcon from '../assets/images/light/claude-duet-icon.svg';
+import museIcon from '../assets/images/light/muse-icon.webp';
 
 // Logo imports — Dark mode
 import cursorDark from '../assets/images/dark/Cursor_dark.png';
@@ -38,7 +38,6 @@ import slackDark from '../assets/images/dark/Slack_dark.png';
 import githubDark from '../assets/images/dark/GitHub_dark.png';
 import claudeDark from '../assets/images/dark/Claude_dark.png';
 import excalidrawDark from '../assets/images/dark/Excalidraw_dark.png';
-import warpDarkIcon from '../assets/images/dark/Warp_icon.png';
 import figmaDark from '../assets/images/dark/figma-icon-cropped.png';
 import linearMarkDark from '../assets/images/dark/linear-mark-dark.svg';
 ---
@@ -53,7 +52,7 @@ import linearMarkDark from '../assets/images/dark/linear-mark-dark.svg';
 	loadFontAwesome={false}
 	inlineCriticalCSS={true}
 >
-	<script slot="head" type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "ItemList", "name": "Daily tools Luke Stahl uses", "url": "https://lukestahl.io/tools/", "numberOfItems": 13, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Obsidian", "url": "https://obsidian.md/"}, {"@type": "ListItem", "position": 2, "name": "Cursor", "url": "https://cursor.com/"}, {"@type": "ListItem", "position": 3, "name": "Warp", "url": "https://www.warp.dev/"}, {"@type": "ListItem", "position": 4, "name": "Claude", "url": "https://claude.ai/"}, {"@type": "ListItem", "position": 5, "name": "Notion", "url": "https://notion.so/"}, {"@type": "ListItem", "position": 6, "name": "Linear", "url": "https://linear.app/"}, {"@type": "ListItem", "position": 7, "name": "Slack", "url": "https://slack.com/"}, {"@type": "ListItem", "position": 8, "name": "GitHub", "url": "https://github.com/"}, {"@type": "ListItem", "position": 9, "name": "Excalidraw", "url": "https://excalidraw.com/"}, {"@type": "ListItem", "position": 10, "name": "Figma", "url": "https://figma.com/"}, {"@type": "ListItem", "position": 11, "name": "Resend", "url": "https://resend.com/"}, {"@type": "ListItem", "position": 12, "name": "Apple Reminders", "url": "https://www.apple.com/"}, {"@type": "ListItem", "position": 13, "name": "Apple Calendar", "url": "https://www.apple.com/"}]})} />
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "ItemList", "name": "Daily tools Luke Stahl uses", "url": "https://lukestahl.io/tools/", "numberOfItems": 13, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Obsidian", "url": "https://obsidian.md/"}, {"@type": "ListItem", "position": 2, "name": "Orca", "url": "https://orca.dev/"}, {"@type": "ListItem", "position": 3, "name": "Claude", "url": "https://claude.ai/"}, {"@type": "ListItem", "position": 4, "name": "Meta Muse", "url": "https://ai.meta.com/muse/"}, {"@type": "ListItem", "position": 5, "name": "Notion", "url": "https://notion.so/"}, {"@type": "ListItem", "position": 6, "name": "Linear", "url": "https://linear.app/"}, {"@type": "ListItem", "position": 7, "name": "Slack", "url": "https://slack.com/"}, {"@type": "ListItem", "position": 8, "name": "GitHub", "url": "https://github.com/"}, {"@type": "ListItem", "position": 9, "name": "Excalidraw", "url": "https://excalidraw.com/"}, {"@type": "ListItem", "position": 10, "name": "Figma", "url": "https://figma.com/"}, {"@type": "ListItem", "position": 11, "name": "Resend", "url": "https://resend.com/"}, {"@type": "ListItem", "position": 12, "name": "Apple Reminders", "url": "https://www.apple.com/"}, {"@type": "ListItem", "position": 13, "name": "Apple Calendar", "url": "https://www.apple.com/"}]})} />
 
 	<!-- Hero -->
 	<section class="about-hero">
@@ -101,15 +100,14 @@ import linearMarkDark from '../assets/images/dark/linear-mark-dark.svg';
 					<span class="stage-number">02</span>
 					<div class="stage-label">Build & Code</div>
 					<ul class="stage-tools">
-						<li>Cursor IDE</li>
-						<li>Cursor (Glass UI)</li>
+						<li>Orca ADE</li>
 						<li>Claude Code</li>
 					</ul>
 					<div class="stage-subgroup">
 						<a href="/ai-models-guide/" class="stage-subgroup-label stage-subgroup-link">Models ↗</a>
 						<ul class="stage-tools">
-							<li>Opus 4.8</li>
-							<li>Sonnet 5</li>
+							<li>Opus 5.5</li>
+							<li>Sonnet 5.5</li>
 						</ul>
 					</div>
 				</div>
@@ -125,6 +123,7 @@ import linearMarkDark from '../assets/images/dark/linear-mark-dark.svg';
 						<li>GitHub & Actions</li>
 						<li>Claude Connectors & Tasks</li>
 						<li>Claude Cowork</li>
+						<li>Meta Muse</li>
 						<li>Resend</li>
 					</ul>
 				</div>
@@ -173,27 +172,15 @@ import linearMarkDark from '../assets/images/dark/linear-mark-dark.svg';
 					</div>
 				</a>
 
-				<!-- Cursor -->
-				<a href="https://cursor.com/" target="_blank" rel="noopener noreferrer" class="daily-tool-card">
+				<!-- Orca -->
+				<a href="https://orca.dev/" target="_blank" rel="noopener noreferrer" class="daily-tool-card">
 					<div class="daily-tool-logo">
-						<Image src={cursorLightIcon} alt="Cursor" class="logo-showcase-img logo-light" loading="lazy" quality={85} width={80} height={80} />
-						<Image src={cursorDarkIcon} alt="Cursor" class="logo-showcase-img logo-dark" loading="lazy" quality={85} width={80} height={80} />
+						<img src={orcaMarkLight.src} alt="Orca" class="logo-showcase-img logo-light" loading="lazy" width="80" height="80" />
+						<img src={orcaMarkDark.src} alt="Orca" class="logo-showcase-img logo-dark" loading="lazy" width="80" height="80" />
 					</div>
 					<div>
-						<h3 class="daily-tool-name">Cursor</h3>
-						<p class="daily-tool-use">Primary IDE. Running the Glass UI for a non-traditional layout. Paired with Claude Opus for complex tasks, Sonnet for speed.</p>
-					</div>
-				</a>
-
-				<!-- Warp -->
-				<a href="https://www.warp.dev/" target="_blank" rel="noopener noreferrer" class="daily-tool-card">
-					<div class="daily-tool-logo">
-						<Image src={warpLight} alt="Warp" class="logo-showcase-img logo-light" loading="lazy" quality={85} width={80} height={80} />
-						<Image src={warpDarkIcon} alt="Warp" class="logo-showcase-img logo-dark" loading="lazy" quality={85} width={80} height={80} />
-					</div>
-					<div>
-						<h3 class="daily-tool-name">Warp</h3>
-						<p class="daily-tool-use">Primary terminal. Agentic features for quick scripts and shell work outside the IDE, paired with Claude Code when I need a CLI assist.</p>
+						<h3 class="daily-tool-name">Orca</h3>
+						<p class="daily-tool-use">Open-source agent development environment. Runs Claude Code and other coding agents in parallel, each in its own git worktree.</p>
 					</div>
 				</a>
 
@@ -205,6 +192,17 @@ import linearMarkDark from '../assets/images/dark/linear-mark-dark.svg';
 					<div>
 						<h3 class="daily-tool-name">Claude</h3>
 						<p class="daily-tool-use">Chat, projects, connectors, and scheduled tasks for daily work. Claude Code for programming, Claude Design for creative.</p>
+					</div>
+				</a>
+
+				<!-- Meta Muse -->
+				<a href="https://ai.meta.com/muse/" target="_blank" rel="noopener noreferrer" class="daily-tool-card">
+					<div class="daily-tool-logo">
+						<Image src={museIcon} alt="Meta Muse" class="logo-showcase-img" loading="lazy" quality={85} width={80} height={80} />
+					</div>
+					<div>
+						<h3 class="daily-tool-name">Meta Muse</h3>
+						<p class="daily-tool-use">The best personal agent working across Apple devices, on both Mac and iPhone.</p>
 					</div>
 				</a>
 
@@ -334,22 +332,22 @@ import linearMarkDark from '../assets/images/dark/linear-mark-dark.svg';
 				<div class="eval-card">
 					<div class="eval-card-header">
 						<div class="eval-tool-icon">
-							<Image src={paperLogo} alt="Paper" width={48} height={48} />
+							<Image src={claudeDuetIcon} alt="Claude Duet" width={48} height={48} />
 						</div>
 						<div class="eval-tool-meta">
-							<a href="https://paper.design/" target="_blank" rel="noopener noreferrer" class="eval-tool-name" style="text-decoration: none; color: inherit;">Paper</a>
+							<a href="https://claude.com/resources/articles/claude-duet" target="_blank" rel="noopener noreferrer" class="eval-tool-name" style="text-decoration: none; color: inherit;">Claude Duet</a>
 							<span class="eval-badge">Evaluating</span>
 						</div>
 					</div>
 					<p class="eval-description">
-						A modern, powerful design tool for creating, sharing, and shipping work. Evaluating how it fits into my own workflow.
+						Anthropic's proactive agent app. It messages you first, checks your connected apps, and keeps working on its own cloud computer. Evaluating how it fits into my own workflow.
 					</p>
 					<div class="eval-footer">
 						<span class="eval-status">
 							<span class="eval-dot"></span>
 							Active
 						</span>
-						<span class="eval-category">AI Design</span>
+						<span class="eval-category">Personal Agent</span>
 					</div>
 				</div>
 
@@ -357,6 +355,14 @@ import linearMarkDark from '../assets/images/dark/linear-mark-dark.svg';
 				<div class="eval-past">
 					<h3 class="eval-past-title">Previously Evaluated</h3>
 					<ul class="eval-past-list">
+						<li class="eval-past-item">
+							<div class="eval-past-info">
+								<a href="https://paper.design/" target="_blank" rel="noopener noreferrer" class="eval-past-name eval-past-link">Paper</a>
+								<span class="eval-past-cat">AI Design</span>
+								<span class="eval-past-note">Didn't replace my Figma or Claude Design workflow.</span>
+							</div>
+							<span class="eval-past-verdict">Passed on</span>
+						</li>
 						<li class="eval-past-item">
 							<div class="eval-past-info">
 								<a href="https://pi.dev/" target="_blank" rel="noopener noreferrer" class="eval-past-name eval-past-link">Pi</a>
