@@ -3,12 +3,12 @@ import Layout from '../layouts/Layout.astro';
 
 // Quick Reference Data
 const quickReference = [
-	{ model: "GPT-5.x / GPT-6", company: "OpenAI", bestFor: "General purpose", differentiator: "GPT-6.2 Astra (Nov 17) is the flagship at $8/$40 per 1M; GPT-6.2 Sol ($2/$10) is the everyday model, with GPT-6.1 Terra (Oct 26, $1/$5) and GPT-6 Luna as the cheaper API tiers", color: "#10b981" },
+	{ model: "GPT-5.x / GPT-6", company: "OpenAI", bestFor: "General purpose", differentiator: "GPT-6.3 Astra (Dec 11) is the flagship at $8/$40 per 1M; GPT-6.2 Sol ($2/$10) is the everyday model, with GPT-6.1 Terra (Oct 26, $1/$5) and GPT-6 Luna as the cheaper API tiers", color: "#10b981" },
 	{ model: "Claude 5.x Family", company: "Anthropic", bestFor: "Coding & reasoning", differentiator: "Opus 5.5 (Sep 22) is the recommended starting model at 40% lower typical cost than Opus 5; Fable 5.2 (Nov 9) is the max-capability tier at $8/$40 per 1M, up to 30% faster than 5.1", color: "#c084fc" },
 	{ model: "Gemini 3.x / 4", company: "Google DeepMind", bestFor: "Multimodal", differentiator: "Gemini 4 Neon (Nov 18) is the new mid-tier at $3/$15 per 1M; Hydrogen (Nov 12) is the default workhorse at $1.50/$7.50; Gemini 4 Carbon (public Nov 10) and Argon (Oct 13) are the frontier tiers at $4/$20 per 1M (the $2/$10 intro price ended Nov 30)", color: "#60a5fa" },
 	{ model: "Grok 4.x", company: "xAI", bestFor: "Real-time info", differentiator: "Grok 4.7 (Sep 21) is the current flagship — $2/$6 per 1M tokens, with a Fast variant at 2× the speed and price", color: "#f97316" },
 	{ model: "Llama 4", company: "Meta", bestFor: "Open-source", differentiator: "10M token context, fully self-hostable; Behemoth shelved; Meta's newest open-weight model is Muse Spark Open", color: "#06b6d4" },
-	{ model: "Muse Wonder / Spark", company: "Meta Superintelligence Labs", bestFor: "Agentic coding & reasoning", differentiator: "Muse Wonder (Oct 12) is Meta's new closed-weight frontier model at $4/$20 per 1M; Spark 1.3 (Sep 2) is the cheaper tier at $1.25/$4.25; Muse Ember (Nov 9) is the budget agent tier at $0.10 per 1M input; open-weight Muse Spark Open followed Oct 15", color: "#7c3aed" },
+	{ model: "Muse Wonder / Spark", company: "Meta Superintelligence Labs", bestFor: "Agentic coding & reasoning", differentiator: "Muse Wonder (Oct 12) is Meta's new closed-weight frontier model at $4/$20 per 1M; Spark 1.3 (Sep 2) is the cheaper tier at $1.25/$4.25; Muse Ember 1.1 (Dec 8) is the budget agent tier, free until Dec 15 and then $0.07/$0.35; open-weight Muse Spark Open followed Oct 15", color: "#7c3aed" },
 	{ model: "DeepSeek V4", company: "DeepSeek", bestFor: "Cost efficiency", differentiator: "V4.1-Flash (updated Oct 17) outperforms V4-Pro at lower rates, and V4-Pro stays available at unchanged billing — MIT license, 1M context, among the cheapest frontier-class models available", color: "#facc15" },
 	{ model: "Mistral Family", company: "Mistral", bestFor: "EU compliance", differentiator: "Large 4 (Oct 6; open weights Oct 29), Medium 3.5, Small 4, Voxtral — enterprise-safe with EU data sovereignty", color: "#818cf8" },
 	{ model: "Qwen 4", company: "Alibaba", bestFor: "Multilingual", differentiator: "Qwen4-Max (Nov 16) is the hosted flagship, 2.4T MoE with 1M context; Qwen4-35B-A3B (Dec 4) is the first open-weight Qwen4, Apache 2.0 and multimodal", color: "#f472b6" },
@@ -43,7 +43,8 @@ const frontierModels = [
 		color: "#10b981",
 		tagline: "The versatile all-rounder with dynamic internal routing.",
 		bullets: [
-			"GPT-6.2 Astra and GPT-6.2 Sol (Nov 17, 2026): Astra is the flagship for hard professional work at $8/$40 per 1M ($0.40 cached), 20% below GPT-6 Astra; Sol is the everyday model and keeps GPT-6.1 Sol's $2/$10. Both are in ChatGPT Work and Codex for Plus, Pro, Enterprise, and Edu",
+			"GPT-6.3 Astra (Dec 11, 2026): new flagship for hard professional work in ChatGPT and the API, at the same $8/$40 per 1M ($0.40 cached) as GPT-6.2 Astra. Adds native audio and video understanding and a persistent mode for tasks that run longer than a day",
+			"GPT-6.2 Sol (Nov 17, 2026): the everyday model at $2/$10 per 1M, in ChatGPT Work and Codex for Plus, Pro, Enterprise, and Edu",
 			"GPT-6.1 Terra (Oct 26) and GPT-6 Luna: 1.05M context, replacing the GPT-5.6 tiers. Terra is $1/$5 for computer use, visual reasoning, and everyday office work; Luna is $0.10/$0.50",
 			"In ChatGPT: GPT-6 became the default on Oct 7 (Sol on paid plans, Luna on Free and Go). GPT-6 Pro added parallel agents on Oct 16",
 			"GPT-Live-1 / mini (July 8, 2026): full-duplex voice models with real-time translation, now the default ChatGPT voice mode"
@@ -75,7 +76,7 @@ const frontierModels = [
 			"Gemini 4 Hydrogen (Nov 12, 2026): default workhorse for everyday coding and agentic work — $1.50/$7.50 per 1M, 1M context, four thinking levels",
 			"Gemini 4 Carbon (public Nov 10, 2026): strongest model for long-horizon agentic work, hard coding, and research. Same $4/$20 price as Argon; Google AI Ultra subscribers get it in the Gemini app",
 			"Gemini 4 Argon (Oct 13, 2026): generally available flagship for coding, agentic work, and research, with 1M-token output. $4/$20 per 1M since Dec 1, after a $2/$10 introductory price",
-			"Also: Gemini 3.5 Flash-Lite (cost-efficient, high volume), Flash Live and Flash TTS (audio), and Omni 1.2 Flash (Nov 5; any input to video, up to 15 seconds at $0.07 per second for 720p)"
+			"Also: Gemini 3.5 Flash-Lite (cost-efficient, high volume), Flash Live and Flash TTS (audio), Gemini Transcribe 1 and Transcribe Live 1 (Dec 10; speech-to-text, batch handles up to 8 hours in 93 languages), and Omni 1.2 Flash (Nov 5; any input to video, up to 15 seconds at $0.07 per second for 720p)"
 		],
 		bestFor: "Multimodal apps, Google Workspace users, cost-conscious teams"
 	},
@@ -159,7 +160,7 @@ const frontierModels = [
 		bullets: [
 			"Muse Wonder (Oct 12, 2026): closed-weight flagship, 1M context, $4/$20 per 1M via the Meta Model API and Muse Code. Muse Wonder Full, the higher tier, is only in Muse Code's $50 and $200 monthly plans",
 			"Muse Spark 1.3 (Sept 2, 2026): cheaper tier for coding and longer-horizon agentic work, $1.25/$4.25 per 1M",
-			"Muse Ember (Nov 9, 2026): cheapest model at $0.10 per 1M input, built for high-volume agent work like routing and extraction",
+			"Muse Ember 1.1 (Dec 8, 2026): cheapest model, built for high-volume agent work like routing and extraction. Free until Dec 15, then $0.07/$0.35 per 1M, with 1M context and up to 512K output",
 			"Muse Spark Open (Oct 15, 2026): open-weight, 816B total / 42B active MoE, 1M context. The Muse Model License requires \"Built with Muse Spark Open\" on products, so it is not OSI open source"
 		],
 		bestFor: "Frontier multimodal reasoning, agentic and terminal coding (Muse Code), closed-API enterprise deployments"
@@ -300,7 +301,7 @@ const openSourceModels = [
 		color: "#4ecdc4",
 		tagline: "Frontier-class coding models from Z.ai — GLM-5.4 is the new flagship, GLM-5.3 the MIT-licensed open option.",
 		bullets: [
-				"GLM-5.4 (Nov 23, 2026): Z.ai's first loop transformer, ~750B scale, 1M context, 128K max output. Z.ai says it matches 2T–3T-parameter models and plans to open-source the weights after safety hardening",
+				"GLM-5.4 (Nov 23, 2026): Z.ai's first loop transformer, ~750B scale, 1M context, 128K max output. The API opened Dec 2 at $1.40/$4.40 per 1M. Z.ai says it matches 2T–3T-parameter models and plans to open-source the weights after safety hardening, but hasn't confirmed them",
 				"GLM-5.3 (Aug 14, 2026): ~744B MoE (40B active), 1M context, MIT license; text-only, tuned for code, agents, and cyber-defense",
 				"GLM-5.3-Flash (Aug 26, 2026): native multimodal, 320B/18B active MoE, $0.15/$0.50 per 1M (~1/10th GLM-5.3's price)",
 				"The GLM-5.3 models were trained entirely on Huawei Ascend chips (zero NVIDIA GPUs) and are priced roughly 6x below comparable proprietary models"
@@ -492,10 +493,10 @@ const specializedModels = [
 
 // Image & Video Models
 const imageVideoModels = [
-	{ name: "Midjourney v7", company: "Midjourney", bestFor: "Artistic, stylized visuals with strong aesthetic control" },
+	{ name: "Midjourney V9", company: "Midjourney", bestFor: "Artistic, stylized visuals with strong aesthetic control" },
 	{ name: "Midjourney V1 Video", company: "Midjourney", bestFor: "First video model from MJ — 5s clips extendable to 20s; ~25× cheaper than competitors" },
 	{ name: "Imagen 4", company: "Google", bestFor: "Photorealistic composition, spelling, and typography accuracy" },
-	{ name: "Nano Banana 2", company: "Google", bestFor: "Fast AI image editing, remixing, and style transfers; built on Gemini Flash" },
+	{ name: "Nano Banana 3", company: "Google", bestFor: "AI image editing with layer splitting, object editing, transparent backgrounds, SVG output, and 8K upscaling (Dec 8, 2026)" },
 	{ name: "ChatGPT Images 2.6", company: "OpenAI", bestFor: "Succeeds Images 2.5 in ChatGPT (Nov 4, 2026); adds animated GIFs and reusable reference images of people, pets, and characters" },
 	{ name: "Stable Diffusion 3.5", company: "Stability AI", bestFor: "Open-source; self-hostable; highly customizable" },
 	{ name: "FLUX 3", company: "Black Forest Labs", bestFor: "Unified image/video/audio/robotics model (Jul 23); video in Early Access now, image + open-weight Dev + robotics variant rolling out in stages, no public pricing yet" },
@@ -548,9 +549,9 @@ const scenarios = [
 		title: "Creative & Visual",
 		color: "#f472b6",
 		tasks: [
-			{ task: "Create stylized hero images", model: "Midjourney v7", color: "#f472b6" },
+			{ task: "Create stylized hero images", model: "Midjourney V9", color: "#f472b6" },
 			{ task: "Generate photorealistic product shots", model: "Imagen 4", color: "#60a5fa" },
-			{ task: "Edit and remix existing images", model: "Nano Banana 2", color: "#60a5fa" },
+			{ task: "Edit and remix existing images", model: "Nano Banana 3", color: "#60a5fa" },
 			{ task: "Generate a short video from a prompt", model: "Veo 3.1", color: "#818cf8" },
 		]
 	},
@@ -590,7 +591,7 @@ const scenarios = [
 
 <Layout
 	title="AI Models Guide 2026"
-	description="Quick reference to major AI models of 2026: Claude Fable 5.2, Opus 5.5, GPT-6.2 Astra, Gemini 4 Neon, Grok 4.7, and more. Costs and use cases compared."
+	description="Quick reference to major AI models of 2026: Claude Fable 5.2, Opus 5.5, GPT-6.3 Astra, Gemini 4 Neon, Grok 4.7, and more. Costs and use cases compared."
 	ogTitle="AI Models Guide 2026 — Every Major Model Compared"
 	ogDescription="Claude, GPT-6, Gemini 4, Grok, Muse, DeepSeek and more, side by side. Cost, context window, and what each model is best at. Updated weekly."
 	canonicalUrl="https://lukestahl.io/ai-models-guide/"
@@ -605,7 +606,7 @@ const scenarios = [
 		"@context": "https://schema.org",
 		"@type": "Article",
 		"headline": "AI Models Guide 2026 — Every Major Model Compared",
-		"description": "A quick-reference to the major AI models in 2026. Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Astra, GPT-6.2 Sol, GPT-5.5 and GPT-5.5 Instant, Gemini 4 Neon, Gemini 4 Argon, Gemini 4 Carbon, Gemini 4 Hydrogen, Gemini Omni, Grok 4.7, Grok 4 Heavy, Cursor Composer 2.5, SubQ, Llama 4, Amazon Nova 2, DeepSeek V4, MiniMax M3.1 Flash, Kimi K3.1 Pro, GLM-5.3, Muse Ember, SWE-2 Flash, Mistral, Qwen4-Max, Gemma 4, Microsoft MAI Code 2, plus restricted cyber models GPT-5.5-Cyber, Claude Mythos 5.2, and Gemini 3.8 Flash Cyber.",
+		"description": "A quick-reference to the major AI models in 2026. Claude Opus 5.5, Claude Fable 5.2, GPT-6.3 Astra, GPT-6.2 Sol, GPT-5.5 and GPT-5.5 Instant, Gemini 4 Neon, Gemini 4 Argon, Gemini 4 Carbon, Gemini 4 Hydrogen, Gemini Omni, Grok 4.7, Grok 4 Heavy, Cursor Composer 2.5, SubQ, Llama 4, Amazon Nova 2, DeepSeek V4, MiniMax M3.1 Flash, Kimi K3.1 Pro, GLM-5.3, Muse Ember, SWE-2 Flash, Mistral, Qwen4-Max, Gemma 4, Microsoft MAI Code 2, plus restricted cyber models GPT-5.5-Cyber, Claude Mythos 5.2, and Gemini 3.8 Flash Cyber.",
 		"author": {
 			"@type": "Person",
 			"name": "Luke Stahl",
@@ -617,12 +618,12 @@ const scenarios = [
 			"url": "https://lukestahl.io/"
 		},
 		"datePublished": "2026-03-10",
-		"dateModified": "2026-09-27",
+		"dateModified": "2026-12-12",
 		"mainEntityOfPage": {
 			"@type": "WebPage",
 			"@id": "https://lukestahl.io/ai-models-guide/"
 		},
-		"keywords": "AI models, personal AI agents, Claude Duet, ChatGPT dots, Gemini Spark, Grok Bot, Devin Bots, Hermes Agent, Instinct, OpenClaw, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Fable 5.2, Claude Mythos 5.2, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra, GPT-5.5, GPT-5.5 Instant, Gemini 4 Neon, Gemini 4 Argon, Gemini 4 Carbon, Gemini 4 Hydrogen, Gemini 3.8 Flash Cyber, Gemini 3.5 Flash-Lite, Gemini Omni, Grok 4.7, Grok 4 Heavy, Cursor Composer 2.5, SubQ, Llama 4, Meta Muse Wonder, Muse Spark 1.3, Muse Ember, Muse Spark Open, Muse Code, Amazon Nova 2, DeepSeek V4, MiniMax M3, MiniMax M3.1 Flash, Mistral Large 4, Mistral Small 4, Mistral Medium 3.5, Qwen 4, Qwen4-Max, Qwen3.8-Max, Qwen3.8-27B, Qwen3 Coder Next, Gemma 4, Microsoft MAI, MAI Code 2, Phi-4-reasoning, Cohere Command A+, Kimi K3.1 Pro, GLM-5.3, GLM-5.3-Flash, SWE-2 Flash, Cognition, NVIDIA Nemotron 3 Ultra 550B, GPT-5.5-Cyber, Apple AFM 3, AI comparison, LLM guide 2026"
+		"keywords": "AI models, personal AI agents, Claude Duet, ChatGPT dots, Gemini Spark, Grok Bot, Devin Bots, Hermes Agent, Instinct, OpenClaw, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Fable 5.2, Claude Mythos 5.2, GPT-6.3 Astra, GPT-6.2 Sol, GPT-6 Astra, GPT-5.5, GPT-5.5 Instant, Gemini 4 Neon, Gemini 4 Argon, Gemini 4 Carbon, Gemini 4 Hydrogen, Gemini 3.8 Flash Cyber, Gemini 3.5 Flash-Lite, Gemini Omni, Grok 4.7, Grok 4 Heavy, Cursor Composer 2.5, SubQ, Llama 4, Meta Muse Wonder, Muse Spark 1.3, Muse Ember, Muse Spark Open, Muse Code, Amazon Nova 2, DeepSeek V4, MiniMax M3, MiniMax M3.1 Flash, Mistral Large 4, Mistral Small 4, Mistral Medium 3.5, Qwen 4, Qwen4-Max, Qwen3.8-Max, Qwen3.8-27B, Qwen3 Coder Next, Gemma 4, Microsoft MAI, MAI Code 2, Phi-4-reasoning, Cohere Command A+, Kimi K3.1 Pro, GLM-5.3, GLM-5.3-Flash, SWE-2 Flash, Cognition, NVIDIA Nemotron 3 Ultra 550B, GPT-5.5-Cyber, Apple AFM 3, AI comparison, LLM guide 2026"
 	})} />
 
 	<!-- JSON-LD: BreadcrumbList -->
@@ -646,7 +647,7 @@ const scenarios = [
 			<section class="hero">
 				<h1 class="hero-title">AI Models<br/><span class="hero-title-accent">Guide</span></h1>
 				<p class="hero-subtitle">A quick-reference to the major AI models, who makes them, and what they do best.</p>
-				<div class="hero-badge">Updated December 6, 2026</div>
+				<div class="hero-badge">Updated December 12, 2026</div>
 			</section>
 
 			<div class="guide-layout">

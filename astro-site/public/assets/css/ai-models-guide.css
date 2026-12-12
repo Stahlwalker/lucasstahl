@@ -1079,6 +1079,64 @@
 	min-height: 0;
 }
 
+/* Frame trace: a highlight runs once around each frame in turn, outside-in (bot, agent, model), then rests */
+@property --nest-angle {
+	syntax: '<angle>';
+	inherits: false;
+	initial-value: 0deg;
+}
+
+.nest-label {
+	z-index: 1;
+}
+
+.nest-box::after {
+	content: '';
+	position: absolute;
+	inset: -1px;
+	padding: 2px;
+	pointer-events: none;
+	opacity: 0;
+	background: conic-gradient(from var(--nest-angle), transparent 0 50%, color-mix(in srgb, var(--c) 45%, transparent) 85%, var(--c) 100%);
+	filter: drop-shadow(0 0 4px var(--c));
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+	animation: nest-trace 7.5s linear infinite;
+}
+
+/* Each frame's own text takes the frame colour while its trace runs */
+.nest-box > .nest-items {
+	--nest-on: var(--c);
+	animation: nest-text 7.5s ease-in-out infinite;
+}
+
+[data-theme="light"] .nest-box > .nest-items {
+	--nest-on: color-mix(in srgb, var(--c) 65%, #000);
+}
+
+.nest-bot::after, .nest-bot > .nest-items { animation-delay: 0s; }
+.nest-agent::after, .nest-agent > .nest-items { animation-delay: 2.5s; }
+.nest-model::after, .nest-model > .nest-items { animation-delay: 5s; }
+
+@keyframes nest-text {
+	0%, 34%, 100% { color: var(--guide-text-faint); }
+	4%, 28% { color: var(--nest-on); }
+}
+
+@keyframes nest-trace {
+	0% { --nest-angle: 0deg; opacity: 1; }
+	30% { --nest-angle: 360deg; opacity: 1; }
+	34%, 100% { --nest-angle: 360deg; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nest-box::after,
+	.nest-box > .nest-items {
+		animation: none;
+	}
+}
+
 .nest-items {
 	margin: 0;
 	font-family: 'Fira Code', monospace;
