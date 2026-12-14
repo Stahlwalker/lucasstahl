@@ -1,20 +1,20 @@
 {
-  "lastUpdated": "2026-12-06T17:43:24.125Z",
+  "lastUpdated": "2026-12-14T00:36:21.832Z",
   "results": {
     "mobile": {
       "home": {
-        "performance": 98,
+        "performance": 100,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "lcp": 1804.696321308933,
-        "cls": 0.000846524184329289,
-        "tbt": 0,
+        "lcp": 1073.00277131762,
+        "cls": 0.0008670300003496029,
+        "tbt": 1.5,
         "agenticBrowsingPassed": 3,
         "agenticBrowsingTotal": 3
       },
       "about": {
-        "performance": 95,
+        "performance": 76,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -22,7 +22,7 @@
         "agenticBrowsingTotal": 3
       },
       "blog": {
-        "performance": 72,
+        "performance": 87,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -30,7 +30,7 @@
         "agenticBrowsingTotal": 3
       },
       "builds": {
-        "performance": 89,
+        "performance": 100,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -38,7 +38,7 @@
         "agenticBrowsingTotal": 3
       },
       "gems": {
-        "performance": 71,
+        "performance": 97,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -52,14 +52,14 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "lcp": 485.3803101861686,
-        "cls": 0.002391978836220442,
+        "lcp": 531.6977708725244,
+        "cls": 0.0005457024743436441,
         "tbt": 0,
         "agenticBrowsingPassed": 3,
         "agenticBrowsingTotal": 3
       },
       "about": {
-        "performance": 98,
+        "performance": 99,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -67,7 +67,7 @@
         "agenticBrowsingTotal": 3
       },
       "blog": {
-        "performance": 95,
+        "performance": 91,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -75,7 +75,7 @@
         "agenticBrowsingTotal": 3
       },
       "builds": {
-        "performance": 99,
+        "performance": 100,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
