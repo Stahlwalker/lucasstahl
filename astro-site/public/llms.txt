@@ -43,6 +43,7 @@ All blog posts, newsletter editions, and the handbook are available as raw markd
 
 ## Blog Posts
 
+- [Muse and Duet, early impressions on an Apple setup](https://lukestahl.io/blog/muse-duet-early-impressions/)
 - [AI lingo, checked against the noise](https://lukestahl.io/blog/ai-lingo/)
 - [Developers ask AI which tool to use. Here's how we track the answer.](https://webflow.com/blog/track-mcp-ai-visibility)
 - [From building to measuring, Webflow's MCP server now reads how your site performs.](https://webflow.com/blog/mcp-analyze-optimize-aeo)
