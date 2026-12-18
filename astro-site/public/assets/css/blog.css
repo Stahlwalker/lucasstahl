@@ -233,6 +233,19 @@
     transition: transform 0.5s ease;
 }
 
+/* Theme image pairs: dark by default, light image in light mode */
+.blog-thumbnail .img-light {
+    display: none;
+}
+
+[data-theme="light"] .blog-thumbnail .img-light {
+    display: block;
+}
+
+[data-theme="light"] .blog-thumbnail .img-dark {
+    display: none;
+}
+
 @media (hover: hover) and (pointer: fine) {
     .blog-card:hover .blog-thumbnail img {
         transform: scale(1.05);

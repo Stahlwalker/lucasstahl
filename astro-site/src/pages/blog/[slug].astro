@@ -4,6 +4,7 @@ import Icon from '../../components/Icon.astro';
 import { getBlogPosts, getBlogPostBySlug } from '../../lib/notion';
 import { Marked } from 'marked';
 import { codeToHtml } from 'shiki';
+import { getDarkImageSrc } from '../../lib/theme-image';
 
 export async function getStaticPaths() {
   const posts = await getBlogPosts();
@@ -60,6 +61,16 @@ markedWithShiki.use({
 
 // Convert markdown to HTML with syntax highlighting
 let htmlContent = post.content ? await markedWithShiki.parse(post.content) : '';
+
+// Render both theme images when a dark counterpart exists; CSS shows the one that matches the theme
+htmlContent = htmlContent.replace(
+  /<img src="(\/blog\/images\/[^"]+)"([^>]*)>/g,
+  (match, lightSrc, rest) => {
+    const darkSrc = getDarkImageSrc(lightSrc);
+    if (!darkSrc) return match;
+    return `<img src="${darkSrc}"${rest} class="img-dark"><img src="${lightSrc}"${rest} class="img-light">`;
+  }
+);
 
 // Render any list under a "Checklist" heading as a task list (checkboxes)
 htmlContent = htmlContent.replace(
@@ -1003,6 +1014,19 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
       border-radius: 8px;
       margin: 2rem 0;
       display: block;
+    }
+
+    /* Theme image pairs: dark by default, light image in light mode */
+    .blog-post-content :global(.img-light) {
+      display: none;
+    }
+
+    :global([data-theme="light"]) .blog-post-content :global(.img-light) {
+      display: block;
+    }
+
+    :global([data-theme="light"]) .blog-post-content :global(.img-dark) {
+      display: none;
     }
 
     .blog-post-content :global(.table-wrapper) {

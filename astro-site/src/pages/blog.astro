@@ -2,8 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import { getBlogPosts } from '../lib/notion';
+import { getDarkImageSrc } from '../lib/theme-image';
 
 const notionPosts = await getBlogPosts();
+
+// Featured cards: attach the dark-mode image when the thumbnail has a "-light-" counterpart
+const featuredPosts = notionPosts
+	.filter(post => post.featured)
+	.map(post => ({ ...post, darkImage: post.featuredImage ? getDarkImageSrc(post.featuredImage) : null }));
 
 // Merge non-featured Notion posts with inline external posts that need date-sorted placement
 const nonFeaturedPosts = [
@@ -245,12 +251,19 @@ const nonFeaturedPosts = [
 			<div class="blog-feed">
 
 				<!-- Featured Notion Blog Posts -->
-				{notionPosts.filter(post => post.featured).map(post => (
+				{featuredPosts.map(post => (
 					<article class="blog-card">
 						<a href={`/blog/${post.slug}/`} class="blog-card-inner">
 							{post.featuredImage && (
 								<div class="blog-thumbnail">
-									<img src={post.featuredImage} alt={post.title} loading="lazy">
+									{post.darkImage ? (
+										<>
+											<img src={post.darkImage} alt={post.title} loading="lazy" class="img-dark">
+											<img src={post.featuredImage} alt={post.title} loading="lazy" class="img-light">
+										</>
+									) : (
+										<img src={post.featuredImage} alt={post.title} loading="lazy">
+									)}
 								</div>
 							)}
 							<div class="blog-content">
