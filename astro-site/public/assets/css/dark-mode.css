@@ -558,21 +558,6 @@ body {
     height: 1.5em;
 }
 
-/* SEO widget CTA arrow (View Full Report →) */
-.seo-widget-cta .icon-svg {
-    transition: transform 0.3s ease;
-}
-.seo-widget-cta .icon-svg svg {
-    width: 1.5em;
-    height: 1.5em;
-}
-@media (hover: hover) and (pointer: fine) {
-    .seo-widget-cta:hover .icon-svg {
-        transform: translateX(4px);
-    }
-}
-
-
 .btn-modern span {
     z-index: 1;
 }
