@@ -5,12 +5,12 @@ import Layout from '../layouts/Layout.astro';
 const quickReference = [
 	{ model: "GPT-5.x / GPT-6", company: "OpenAI", bestFor: "General purpose", differentiator: "GPT-6.3 Astra (Dec 11) is the flagship at $8/$40 per 1M; GPT-6.2 Sol ($2/$10) is the everyday model, with GPT-6.1 Terra (Oct 26, $1/$5) and GPT-6 Luna as the cheaper API tiers", color: "#10b981" },
 	{ model: "Claude 5.x Family", company: "Anthropic", bestFor: "Coding & reasoning", differentiator: "Opus 5.5 (Sep 22) is the recommended starting model at 40% lower typical cost than Opus 5; Fable 5.2 (Nov 9) is the max-capability tier at $8/$40 per 1M, up to 30% faster than 5.1", color: "#c084fc" },
-	{ model: "Gemini 3.x / 4", company: "Google DeepMind", bestFor: "Multimodal", differentiator: "Gemini 4 Neon (Nov 18) is the new mid-tier at $3/$15 per 1M; Hydrogen (Nov 12) is the default workhorse at $1.50/$7.50; Gemini 4 Carbon (public Nov 10) and Argon (Oct 13) are the frontier tiers at $4/$20 per 1M (the $2/$10 intro price ended Nov 30)", color: "#60a5fa" },
+	{ model: "Gemini 3.x / 4", company: "Google DeepMind", bestFor: "Multimodal", differentiator: "Gemini 4 Neon (Nov 18) is the new mid-tier at $3/$15 per 1M; Helium (Dec 18) replaces Hydrogen as the default workhorse at $1.50/$7.50; Gemini 4 Carbon (public Nov 10) and Argon (Oct 13) are the frontier tiers at $4/$20 per 1M (the $2/$10 intro price ended Nov 30)", color: "#60a5fa" },
 	{ model: "Grok 4.x", company: "xAI", bestFor: "Real-time info", differentiator: "Grok 4.7 (Sep 21) is the current flagship — $2/$6 per 1M tokens, with a Fast variant at 2× the speed and price", color: "#f97316" },
 	{ model: "Llama 4", company: "Meta", bestFor: "Open-source", differentiator: "10M token context, fully self-hostable; Behemoth shelved; Meta's newest open-weight model is Muse Spark Open", color: "#06b6d4" },
-	{ model: "Muse Wonder / Spark", company: "Meta Superintelligence Labs", bestFor: "Agentic coding & reasoning", differentiator: "Muse Wonder (Oct 12) is Meta's new closed-weight frontier model at $4/$20 per 1M; Spark 1.3 (Sep 2) is the cheaper tier at $1.25/$4.25; Muse Ember 1.1 (Dec 8) is the budget agent tier, free until Dec 15 and then $0.07/$0.35; open-weight Muse Spark Open followed Oct 15", color: "#7c3aed" },
-	{ model: "DeepSeek V4", company: "DeepSeek", bestFor: "Cost efficiency", differentiator: "V4.1-Flash (updated Oct 17) outperforms V4-Pro at lower rates, and V4-Pro stays available at unchanged billing — MIT license, 1M context, among the cheapest frontier-class models available", color: "#facc15" },
-	{ model: "Mistral Family", company: "Mistral", bestFor: "EU compliance", differentiator: "Large 4 (Oct 6; open weights Oct 29), Medium 3.5, Small 4, Voxtral — enterprise-safe with EU data sovereignty", color: "#818cf8" },
+	{ model: "Muse Wonder / Spark", company: "Meta Superintelligence Labs", bestFor: "Agentic coding & reasoning", differentiator: "Muse Wonder (Oct 12) is Meta's new closed-weight frontier model at $4/$20 per 1M; Spark 1.3 (Sep 2) is the cheaper tier at $1.25/$4.25; Muse Ember 1.1 (Dec 8) is the budget agent tier at $0.07/$0.35; open-weight Muse Spark Open (Oct 15) and Muse Glimmer 1.5 (Dec 18) follow", color: "#7c3aed" },
+	{ model: "DeepSeek V4", company: "DeepSeek", bestFor: "Cost efficiency", differentiator: "V4.1-Flash (updated Dec 14) outperforms V4-Pro at lower rates, and V4-Pro stays available at unchanged billing — MIT license, 1M context, among the cheapest frontier-class models available", color: "#facc15" },
+	{ model: "Mistral Family", company: "Mistral", bestFor: "EU compliance", differentiator: "Mistral 5 Flash and Nano (Dec 17, public preview, open weights) open a new generation; Large 4 (Oct 6; open weights Oct 29), Medium 3.5, Small 4, Voxtral — enterprise-safe with EU data sovereignty", color: "#818cf8" },
 	{ model: "Qwen 4", company: "Alibaba", bestFor: "Multilingual", differentiator: "Qwen4-Max (Nov 16) is the hosted flagship, 2.4T MoE with 1M context; Qwen4-35B-A3B (Dec 4) is the first open-weight Qwen4, Apache 2.0 and multimodal", color: "#f472b6" },
 	{ model: "Microsoft MAI", company: "Microsoft", bestFor: "Speech, media & coding AI", differentiator: "MAI Code 2 (Nov 17) is the new coding flagship; MAI-Transcribe-2-Streaming, MAI-Voice-2.1, MAI-Image-2, Phi-4-reasoning — Microsoft's own foundation stack on Foundry", color: "#0ea5e9" },
 	{ model: "Amazon Nova 2 / Ergo", company: "Amazon / AWS", bestFor: "AWS-native enterprise", differentiator: "Ergo (Dec 1) is Amazon's open-weight coding and agent model — 1.1T MoE, 1M context, $1/$3 per 1M; Nova 2 Lite, Pro, Sonic, and Omni power the Nova Act agent", color: "#ff9900" },
@@ -58,9 +58,9 @@ const frontierModels = [
 		color: "#c084fc",
 		tagline: "The developer favorite for coding, reasoning, and safety.",
 		bullets: [
-			"Opus 5.5 (Sept 22, 2026): recommended starting model, 1M context, 128K output, $4/$20 per 1M, about 40% lower typical cost than Opus 5; model ID claude-opus-5-5",
+			"Opus 5.5 (Sep 22, 2026): recommended starting model, 1M context, 128K output, $4/$20 per 1M, about 40% lower typical cost than Opus 5; model ID claude-opus-5-5",
 			"Fable 5.2 (Nov 9, 2026): most capable model at $8/$40 per 1M. Output is up to 30% faster than 5.1, and an optional fast mode runs up to 2.5× faster at $16/$80. Anthropic still suggests starting with Opus 5.5; model ID claude-fable-5-2",
-			"Sonnet 5.5 (Sept 28, 2026): $2/$10 per 1M, 1M context, 30%+ faster than Sonnet 5; model ID claude-sonnet-5-5",
+			"Sonnet 5.5 (Sep 28, 2026): $2/$10 per 1M, 1M context, 30%+ faster than Sonnet 5; model ID claude-sonnet-5-5",
 			"Haiku 5.5 (Oct 7, 2026): cheapest tier at $0.10/$0.50 per 1M for prompts up to 100K, with 1M context"
 		],
 		bestFor: "Software development, agentic workflows, analysis, writing"
@@ -73,7 +73,7 @@ const frontierModels = [
 		tagline: "Multimodal powerhouse with top benchmark breadth.",
 		bullets: [
 			"Gemini 4 Neon (Nov 18, 2026): mid-tier model for coding, knowledge work, and science — $3/$15 per 1M, 1M context",
-			"Gemini 4 Hydrogen (Nov 12, 2026): default workhorse for everyday coding and agentic work — $1.50/$7.50 per 1M, 1M context, four thinking levels",
+			"Gemini Helium (Dec 18, 2026): default workhorse for everyday coding and agentic work in the Gemini app, Search, Workspace, and the API — $1.50/$7.50 per 1M, 1M context. Google says it matches Hydrogen's top score with over 40% fewer output tokens. It replaces Gemini 4 Hydrogen (Nov 12), which has no retirement date yet",
 			"Gemini 4 Carbon (public Nov 10, 2026): strongest model for long-horizon agentic work, hard coding, and research. Same $4/$20 price as Argon; Google AI Ultra subscribers get it in the Gemini app",
 			"Gemini 4 Argon (Oct 13, 2026): generally available flagship for coding, agentic work, and research, with 1M-token output. $4/$20 per 1M since Dec 1, after a $2/$10 introductory price",
 			"Also: Gemini 3.5 Flash-Lite (cost-efficient, high volume), Flash Live and Flash TTS (audio), Gemini Transcribe 1 and Transcribe Live 1 (Dec 10; speech-to-text, batch handles up to 8 hours in 93 languages), and Omni 1.2 Flash (Nov 5; any input to video, up to 15 seconds at $0.07 per second for 720p)"
@@ -90,7 +90,7 @@ const frontierModels = [
 			"Grok 4 Heavy: premium multi-agent variant — 256K context, first model to score 50.7% on Humanity's Last Exam; gated behind the $300/month SuperGrok Heavy tier",
 			"Grok 4 Heavy also scored 100% on AIME 2025 — often mistakenly attributed to the base Grok 4.x model",
 			"Real-time integration with X (Twitter) for current events",
-			"Grok 4.7 (Sept 21, 2026): supersedes Grok 4.6 — $2/$6 per 1M; Fast variant runs 2× faster at 2× the price",
+			"Grok 4.7 (Sep 21, 2026): supersedes Grok 4.6 — $2/$6 per 1M; Fast variant runs 2× faster at 2× the price",
 			"Grok Voice 3.0 (Oct 14, 2026): speech-to-speech model for voice agents, $0.08 per minute"
 		],
 		bestFor: "Real-time info, math/science, users who want less guardrails"
@@ -116,7 +116,7 @@ const frontierModels = [
 		color: "#94a3b8",
 		tagline: "Not an LLM — a System One model that outputs typed, schema-conformant decisions instead of generated text.",
 		bullets: [
-				"Early access Sept 15, 2026; built for classification, routing, scoring, and extraction, not chat",
+				"Early access Sep 15, 2026; built for classification, routing, scoring, and extraction, not chat",
 				"Outputs are generated in parallel, not token by token, so schema conformance is structural: no type errors by design",
 				"70-500ms end-to-end, 40-200× faster than a comparable frontier LLM; $0.042 per 1M input, output free. The trade-off: structured decisions only, no text",
 				"Sarvam Prism (Nov 3, 2026) is a similar open decision model on Sarvam 105B, with Apache 2.0 weights on Hugging Face"
@@ -156,11 +156,12 @@ const frontierModels = [
 		company: "Meta Superintelligence Labs",
 		location: "Menlo Park",
 		color: "#7c3aed",
-		tagline: "Meta's closed-weight frontier models, with an open-weight sibling in Muse Spark Open and Muse Code as its terminal coding agent.",
+		tagline: "Meta's closed-weight frontier models, with open-weight siblings in Muse Spark Open and Muse Glimmer, and Muse Code as its terminal coding agent.",
 		bullets: [
 			"Muse Wonder (Oct 12, 2026): closed-weight flagship, 1M context, $4/$20 per 1M via the Meta Model API and Muse Code. Muse Wonder Full, the higher tier, is only in Muse Code's $50 and $200 monthly plans",
-			"Muse Spark 1.3 (Sept 2, 2026): cheaper tier for coding and longer-horizon agentic work, $1.25/$4.25 per 1M",
-			"Muse Ember 1.1 (Dec 8, 2026): cheapest model, built for high-volume agent work like routing and extraction. Free until Dec 15, then $0.07/$0.35 per 1M, with 1M context and up to 512K output",
+			"Muse Spark 1.3 (Sep 2, 2026): cheaper tier for coding and longer-horizon agentic work, $1.25/$4.25 per 1M",
+			"Muse Ember 1.1 (Dec 8, 2026): cheapest model, built for high-volume agent work like routing and extraction. $0.07/$0.35 per 1M, with 1M context and up to 512K output",
+			"Muse Glimmer 1.5 (Dec 18, 2026): open-weight 30B dense multimodal model (image and video in) for agentic and coding work, Apache 2.0. Runs 1M context in 32GB of RAM with a 4-bit KV cache",
 			"Muse Spark Open (Oct 15, 2026): open-weight, 816B total / 42B active MoE, 1M context. The Muse Model License requires \"Built with Muse Spark Open\" on products, so it is not OSI open source"
 		],
 		bestFor: "Frontier multimodal reasoning, agentic and terminal coding (Muse Code), closed-API enterprise deployments"
@@ -221,8 +222,8 @@ const openSourceModels = [
 		color: "#facc15",
 		tagline: "Cost-redefining open-source frontier — V4.1-Flash outperforms the flagship V4-Pro.",
 		bullets: [
-				"V4.1-Flash (Sept 10, 2026): 552B MoE, 8B active on input / 16B on output, native image understanding, MIT license, 1M context; beats the larger V4-Pro on cost, speed, and total runtime",
-				"V4.1-Flash-1017 (Oct 17, 2026): updated checkpoint under the same API name, with better benchmarks, shorter outputs, and 77.0 on DeepSWE",
+				"V4.1-Flash (Sep 10, 2026): 552B MoE, 8B active on input / 16B on output, native image understanding, MIT license, 1M context; beats the larger V4-Pro on cost, speed, and total runtime",
+				"V4.1-Flash-1214 (Dec 14, 2026): current checkpoint under the same API name, with open weights, parallel tool calls, and better computer use",
 				"$0.15/$0.60 per 1M off-peak, doubling to $0.30/$1.20 at peak hours",
 				"V4-Pro stays available at unchanged billing; the old V4-Flash and vision-preview model names now route to V4.1-Flash"
 		],
@@ -235,10 +236,11 @@ const openSourceModels = [
 		color: "#818cf8",
 		tagline: "The enterprise-safe European model family, now spanning text, reasoning, code, and speech.",
 		bullets: [
+			"Mistral 5 Flash and Nano (Dec 17, 2026, public preview): open-weight MoE models with 1M context. Flash is 422B total / 24.1B active with 256K output at $0.21/$0.60 per 1M; Nano is 95B / 6.7B active at $0.105/$0.30. Both use the Mistral Ecosystem Open Weight License, which press reports carries a $1B revenue gate for enterprise use",
 			"Mistral Large 4 (Oct 6, 2026): EU AI Act-compliant flagship — 1.05T MoE, 49B active, 1M context, $1.36/$4.18 per 1M. Open weights on Hugging Face since Oct 29 under Mistral's own license",
 			"Mistral Medium 3.5 (Apr 29, 2026): 128B dense, 256K context — retired Magistral (reasoning), Devstral 2 (coding), and Medium 3.1 (chat) into one unified model with configurable reasoning effort; 77.6% SWE-bench Verified, $1.50/$7.50 per 1M",
-			"Mistral Small 4 (March 16): 119B/6.5B-active MoE unifying reasoning, vision (Pixtral), and coding in one endpoint",
-			"Voxtral (March 26): open-source 4B text-to-speech, 9 languages, runs on consumer hardware",
+			"Mistral Small 4 (March 16, 2026): 119B/6.5B-active MoE unifying reasoning, vision (Pixtral), and coding in one endpoint",
+			"Voxtral (March 26, 2026): open-source 4B text-to-speech, 9 languages, runs on consumer hardware",
 			"Strong European data sovereignty guarantees across the full model family"
 		],
 		bestFor: "EU-regulated enterprises, edge deployment, privacy-first apps"
@@ -289,7 +291,7 @@ const openSourceModels = [
 		color: "#e11d48",
 		tagline: "Ant Group's open-weight agent and coding model — 560B MoE with 25B active parameters.",
 		bullets: [
-			"Ling 3.1 Flash (Sept 30, 2026): 560B total / 25B active MoE, 1M context, built for coding, terminal, and tool-calling work",
+			"Ling 3.1 Flash (Sep 30, 2026): 560B total / 25B active MoE, 1M context, built for coding, terminal, and tool-calling work",
 			"Weights released on Hugging Face under the MIT license on Oct 14, 2026"
 		],
 		bestFor: "Self-hosted agentic and coding workflows"
@@ -315,7 +317,7 @@ const openSourceModels = [
 		color: "#e879f9",
 		tagline: "Open-weight agentic model for long-horizon research, built on a GLM-5.2 base — appeared on Hugging Face before its own technical report.",
 		bullets: [
-			"Released Sept 11, 2026, with no announcement; the 140-author technical report followed three days later",
+			"Released Sep 11, 2026, with no announcement; the 140-author technical report followed three days later",
 			"744B-parameter MoE built on the GLM-5.2 foundation; MIT license, open weights on Hugging Face",
 			"Trained via a \"Verifiable Experience Pipeline\" — connects tool-mediated interactions to executable environments and externally verified outcomes",
 			"Vendor claims top score on 5 of 16 benchmarks, incl. 59.6% SWE-bench Pro (vs. 74.7% for Fable 5.1) — none independently verified by Artificial Analysis yet",
@@ -330,11 +332,12 @@ const openSourceModels = [
 		color: "#76b900",
 		tagline: "NVIDIA's open agentic reasoning stack — Nano, Super, Ultra 550B, and the new 3.5 Super VL and Bolt models.",
 		bullets: [
+				"Nemotron 3.5 Decision (Dec 15, 2026): 8.49B open decision model for agents, with open weights under OpenMDW 1.1 on Hugging Face and in NVIDIA's API catalog",
 				"Nemotron 3.5 (Oct 15, 2026): Super VL, a 120B open vision-language model for enterprise agents, and Bolt 74B-A9B, a 2-bit 24GB build for local RTX and DGX. Bolt E4B (Oct 23) is a ~4GB edge build that runs on about 6GB of RAM",
 				"Nemotron 3.5 Transcribe (Oct 28): open-weight speech-to-text with 40 languages, translation to and from English, and up to eight speaker labels",
 				"Nemotron 3.5 Lightning (Aug 11, 2026): open 30B MoE with 3B active and up to 1M context, built for fast, high-volume agent work. Runs on a single H100, and locally on RTX 5090 and DGX Spark",
 				"Nemotron 3 Ultra 550B (June 4, 2026): 550B/55B active MoE, 1M context; 48/100 AA Intelligence Index at launch, the strongest open US model benchmarked at the time. Nano, Super, and Nano Omni (30B, omni-modal) are the smaller sizes",
-				"Coming: Nemotron 4 Super (early 2027) for long-running coding and knowledge-work agents; the 8B Nemotron 3.5 Decision is planned for mid-December",
+				"Coming: Nemotron 4 Super (early 2027) for long-running coding and knowledge-work agents",
 				"Weights, data, and recipes are public on Hugging Face; available via Amazon Bedrock and NVIDIA NIM"
 		],
 		bestFor: "Agentic reasoning, long-context agents, AWS/Bedrock deployments, NVIDIA-native infrastructure"
@@ -361,7 +364,8 @@ const openSourceModels = [
 		tagline: "Open-weight model small enough to run on a laptop — it loops its middle layers to reason more per token.",
 		bullets: [
 			"Released Nov 20, 2026 with open weights on Hugging Face, Ollama, and llama.cpp",
-			"26.4B total / 3.4B active MoE, about 20GB in memory; runs on a Mac with 32GB of RAM via Ollama"
+			"26.4B total / 3.4B active MoE, about 20GB in memory; runs on a Mac with 32GB of RAM via Ollama",
+			"Inkling 2 Mini Base (Dec 11, 2026): the base version with no fine-tuning, Apache 2.0"
 		],
 		bestFor: "Local and on-device coding and agent work"
 	},
@@ -372,6 +376,7 @@ const openSourceModels = [
 		color: "#fb923c",
 		tagline: "Cohere's first fully open-licensed frontier model — enterprise-tuned MoE for retrieval-augmented generation.",
 		bullets: [
+			"Cohere Transcribe 2 (Dec 2026): two Apache 2.0 speech-to-text models, 2B and a 450M Nano, across 14 languages",
 			"Command A+ (May 20, 2026): 218B/25B active MoE, Apache 2.0, runs on two H100s — supersedes Command A as Cohere's flagship",
 			"Purpose-built for RAG: strong grounding, citation accuracy, and document comprehension",
 			"Cost-efficient enterprise tier; competitive on retrieval benchmarks against larger models",
@@ -420,7 +425,7 @@ const orchestrationModels = [
 		color: "#f59e0b",
 		tagline: "A meta-model that presents as a single API but dynamically routes tasks across a pool of frontier models internally — no hardcoded rules. Now ships in two tiers.",
 		bullets: [
-			"Fugu Max and Fugu Ultra v2 (Sept 11, 2026) replace the original Fugu Ultra — same orchestration architecture split into a cost-efficient tier (Max) and a max-capability tier (Ultra v2)",
+			"Fugu Max and Fugu Ultra v2 (Sep 11, 2026) replace the original Fugu Ultra — same orchestration architecture split into a cost-efficient tier (Max) and a max-capability tier (Ultra v2)",
 			"Fugu Ultra v2 hits 74.3 on DeepSWE and 48.3 on Chartography (vs. 27.3 for Opus 5, 29.5 for Fable 5) — and does it without Fable 5, Fable 5.1, or GPT-6-Astra in its own agent pool",
 			"Pricing: Fugu Max $2/$6 per 1M; Fugu Ultra v2 $5/$30 per 1M standard ($0.50/1M cache reads), $10/$45/$1 above 272K context",
 			"Can substitute models around export controls — built for research, cybersecurity, multi-step patent work",
@@ -484,7 +489,7 @@ const specializedModels = [
 		color: "#2dd4bf",
 		tagline: "Cognition's fast, low-cost coding model for Devin — built on Thinking Machines' Inkling-Small.",
 		bullets: [
-			"Released Nov 4, 2026 in Devin Desktop and CLI. Free until Dec 4; now $0.10 input, $0.01 cache read, and $0.50 output per 1M. Cognition says it costs one-fifth as much and runs 3× faster than SWE-2",
+			"Released Nov 4, 2026 in Devin Desktop and CLI. $0.10 input, $0.01 cache read, and $0.50 output per 1M. Cognition says it costs one-fifth as much and runs 3× faster than SWE-2",
 			"276B total / 12B active parameters. Cognition scores it 20.0% on Terminal-Bench 4.0 and 24.0% on FrontierCode 2.0",
 			"Weights are not public: Cognition cites cyber risk and is building a program to share them with industry partners and researchers"
 		],
@@ -494,7 +499,7 @@ const specializedModels = [
 
 // Image & Video Models
 const imageVideoModels = [
-	{ name: "Midjourney V9", company: "Midjourney", bestFor: "Artistic, stylized visuals with strong aesthetic control" },
+	{ name: "Midjourney V9", company: "Midjourney", bestFor: "Artistic, stylized visuals with strong aesthetic control; 4K upscaler (Dec 9, 2026)" },
 	{ name: "Midjourney V1 Video", company: "Midjourney", bestFor: "First video model from MJ — 5s clips extendable to 20s; ~25× cheaper than competitors" },
 	{ name: "Imagen 4", company: "Google", bestFor: "Photorealistic composition, spelling, and typography accuracy" },
 	{ name: "Nano Banana 3", company: "Google", bestFor: "AI image editing with layer splitting, object editing, transparent backgrounds, SVG output, and 8K upscaling (Dec 8, 2026)" },
@@ -510,7 +515,7 @@ const imageVideoModels = [
 
 // Personal Agents
 const personalAgents = [
-	{ name: "Claude Duet", company: "Anthropic", color: "#c084fc", bestFor: "Proactive chief of staff", details: "Opus 5.5 in Anthropic's cloud. US waitlist for Pro and Max (research preview)" },
+	{ name: "Claude Duet", company: "Anthropic", color: "#c084fc", bestFor: "Proactive chief of staff", details: "Opus 5.5 in Anthropic's cloud. Out of research preview since Dec 10; open to Pro, Max, Ultra, and Team plans in 150+ countries, not the EEA, UK, or Switzerland" },
 	{ name: "ChatGPT dots", company: "OpenAI", color: "#10b981", bestFor: "Always-on background agent", details: "GPT-6 Astra in OpenAI's cloud. Pro and Business Premium, first dot included; not in the EEA, UK, or Switzerland" },
 	{ name: "Gemini Spark", company: "Google", color: "#60a5fa", bestFor: "Ongoing tasks across Google apps", details: "Gemini in Google's cloud. Google AI Pro ($19.99/mo) and Ultra; not in the EEA, UK, or Switzerland" },
 	{ name: "Grok Bot", company: "xAI with Cursor", color: "#f97316", bestFor: "Named bots on a shared cloud computer", details: "Cursor-managed mix of xAI and third-party models, no model picker, on a shared Cursor-hosted cloud computer. Paid X Subscription plans, from $30/mo" },
@@ -607,7 +612,7 @@ const scenarios = [
 		"@context": "https://schema.org",
 		"@type": "Article",
 		"headline": "AI Models Guide 2026 — Every Major Model Compared",
-		"description": "A quick-reference to the major AI models in 2026. Claude Opus 5.5, Claude Fable 5.2, GPT-6.3 Astra, GPT-6.2 Sol, GPT-5.5 and GPT-5.5 Instant, Gemini 4 Neon, Gemini 4 Argon, Gemini 4 Carbon, Gemini 4 Hydrogen, Gemini Omni, Grok 4.7, Grok 4 Heavy, Cursor Composer 2.5, SubQ, Llama 4, Amazon Nova 2, DeepSeek V4, MiniMax M3.1 Flash, Kimi K3.1 Pro, GLM-5.3, Muse Ember, SWE-2 Flash, Mistral, Qwen4-Max, Gemma 4, Microsoft MAI Code 2, plus restricted cyber models GPT-5.5-Cyber, Claude Mythos 5.2, and Gemini 3.8 Flash Cyber.",
+		"description": "A quick-reference to the major AI models in 2026. Claude Opus 5.5, Claude Fable 5.2, GPT-6.3 Astra, GPT-6.2 Sol, GPT-5.5 and GPT-5.5 Instant, Gemini 4 Neon, Gemini 4 Argon, Gemini 4 Carbon, Gemini Helium, Gemini Omni, Grok 4.7, Grok 4 Heavy, Cursor Composer 2.5, SubQ, Llama 4, Amazon Nova 2, DeepSeek V4, MiniMax M3.1 Flash, Kimi K3.1 Pro, GLM-5.3, Muse Ember, SWE-2 Flash, Mistral, Qwen4-Max, Gemma 4, Microsoft MAI Code 2, plus restricted cyber models GPT-5.5-Cyber, Claude Mythos 5.2, and Gemini 3.8 Flash Cyber.",
 		"author": {
 			"@type": "Person",
 			"name": "Luke Stahl",
@@ -619,12 +624,12 @@ const scenarios = [
 			"url": "https://lukestahl.io/"
 		},
 		"datePublished": "2026-03-10",
-		"dateModified": "2026-12-12",
+		"dateModified": "2026-12-20",
 		"mainEntityOfPage": {
 			"@type": "WebPage",
 			"@id": "https://lukestahl.io/ai-models-guide/"
 		},
-		"keywords": "AI models, personal AI agents, Claude Duet, ChatGPT dots, Gemini Spark, Grok Bot, Devin Bots, Hermes Agent, Instinct, OpenClaw, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Fable 5.2, Claude Mythos 5.2, GPT-6.3 Astra, GPT-6.2 Sol, GPT-6 Astra, GPT-5.5, GPT-5.5 Instant, Gemini 4 Neon, Gemini 4 Argon, Gemini 4 Carbon, Gemini 4 Hydrogen, Gemini 3.8 Flash Cyber, Gemini 3.5 Flash-Lite, Gemini Omni, Grok 4.7, Grok 4 Heavy, Cursor Composer 2.5, SubQ, Llama 4, Meta Muse Wonder, Muse Spark 1.3, Muse Ember, Muse Spark Open, Muse Code, Amazon Nova 2, DeepSeek V4, MiniMax M3, MiniMax M3.1 Flash, Mistral Large 4, Mistral Small 4, Mistral Medium 3.5, Qwen 4, Qwen4-Max, Qwen3.8-Max, Qwen3.8-27B, Qwen3 Coder Next, Gemma 4, Microsoft MAI, MAI Code 2, Phi-4-reasoning, Cohere Command A+, Kimi K3.1 Pro, GLM-5.3, GLM-5.3-Flash, SWE-2 Flash, Cognition, NVIDIA Nemotron 3 Ultra 550B, GPT-5.5-Cyber, Apple AFM 3, AI comparison, LLM guide 2026"
+		"keywords": "AI models, personal AI agents, Claude Duet, ChatGPT dots, Gemini Spark, Grok Bot, Devin Bots, Hermes Agent, Instinct, OpenClaw, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Fable 5.2, Claude Mythos 5.2, GPT-6.3 Astra, GPT-6.2 Sol, GPT-6 Astra, GPT-5.5, GPT-5.5 Instant, Gemini 4 Neon, Gemini 4 Argon, Gemini 4 Carbon, Gemini Helium, Gemini 3.8 Flash Cyber, Gemini 3.5 Flash-Lite, Gemini Omni, Grok 4.7, Grok 4 Heavy, Cursor Composer 2.5, SubQ, Llama 4, Meta Muse Wonder, Muse Spark 1.3, Muse Ember, Muse Spark Open, Muse Code, Amazon Nova 2, DeepSeek V4, MiniMax M3, MiniMax M3.1 Flash, Mistral Large 4, Mistral Small 4, Mistral Medium 3.5, Qwen 4, Qwen4-Max, Qwen3.8-Max, Qwen3.8-27B, Qwen3 Coder Next, Gemma 4, Microsoft MAI, MAI Code 2, Phi-4-reasoning, Cohere Command A+, Kimi K3.1 Pro, GLM-5.3, GLM-5.3-Flash, SWE-2 Flash, Cognition, NVIDIA Nemotron 3 Ultra 550B, GPT-5.5-Cyber, Apple AFM 3, AI comparison, LLM guide 2026"
 	})} />
 
 	<!-- JSON-LD: BreadcrumbList -->
@@ -648,7 +653,7 @@ const scenarios = [
 			<section class="hero">
 				<h1 class="hero-title">AI Models<br/><span class="hero-title-accent">Guide</span></h1>
 				<p class="hero-subtitle">A quick-reference to the major AI models, who makes them, and what they do best.</p>
-				<div class="hero-badge">Updated December 12, 2026</div>
+				<div class="hero-badge">Updated December 20, 2026</div>
 			</section>
 
 			<div class="guide-layout">
