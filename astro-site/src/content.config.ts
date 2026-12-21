@@ -10,6 +10,7 @@ const newsletterEditions = defineCollection({
     publishedDate: z.string(),
     description: z.string(),
     heroImage: z.string(),
+    updatedDate: z.string().optional(),
   }),
 });
 

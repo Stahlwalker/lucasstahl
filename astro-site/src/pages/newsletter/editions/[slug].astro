@@ -64,6 +64,7 @@ const formatMonth = (date: string) =>
     "headline": title,
     "description": description,
     "datePublished": publishedDate,
+    "dateModified": edition.data.updatedDate ?? publishedDate,
     "author": {
       "@type": "Person",
       "name": "Luke Stahl",
