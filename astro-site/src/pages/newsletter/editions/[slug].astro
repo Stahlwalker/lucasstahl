@@ -506,6 +506,19 @@ const formatMonth = (date: string) =>
     margin: 0;
   }
 
+  /* Theme-paired thumbnails: dark image by default, light image in light mode */
+  .edition-content :global(.li-thumb-light) {
+    display: none;
+  }
+
+  :global([data-theme="light"]) .edition-content :global(.li-thumb-dark) {
+    display: none;
+  }
+
+  :global([data-theme="light"]) .edition-content :global(.li-thumb-light) {
+    display: block;
+  }
+
   .edition-content :global(.li-text) {
     flex: 1;
     min-width: 0;
