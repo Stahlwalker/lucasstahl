@@ -118,7 +118,7 @@
 }
 
 .terminal-text {
-    color: #c3e88d;
+    color: #f472b6;
     letter-spacing: 0.3px;
     overflow: hidden;
     white-space: nowrap;
@@ -131,7 +131,7 @@
     display: inline-block;
     width: 2px;
     height: 1em;
-    background: #c3e88d;
+    background: #f472b6;
     animation: blink-caret 0.75s step-end infinite;
     flex-shrink: 0;
 }
@@ -2141,7 +2141,7 @@
 }
 
 [data-theme="light"] .terminal-text {
-    color: #15803d;
+    color: #be185d;
 }
 
 /* Light mode stack link */
