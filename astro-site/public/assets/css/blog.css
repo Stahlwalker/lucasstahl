@@ -76,7 +76,7 @@
 /* Add visual container for compact posts section */
 .blog-feed .blog-card:nth-child(3) {
     padding-top: 2rem;
-    border-top: 2px solid rgba(96, 165, 250, 0.2);
+    border-top: 2px solid rgba(34, 211, 238, 0.2);
 }
 
 /* Add background to compact post cards */
@@ -95,7 +95,7 @@
 @media (hover: hover) and (pointer: fine) {
     .blog-card-compact:hover {
         background: var(--bg-tertiary) !important;
-        border-color: rgba(96, 165, 250, 0.4) !important;
+        border-color: rgba(34, 211, 238, 0.4) !important;
         transform: translateX(4px);
     }
 }
@@ -127,7 +127,7 @@
 @media (hover: hover) and (pointer: fine) {
     .blog-card-compact:hover {
         background: var(--bg-tertiary);
-        border-color: rgba(96, 165, 250, 0.4);
+        border-color: rgba(34, 211, 238, 0.4);
         transform: translateX(4px);
         box-shadow: none;
     }
@@ -170,7 +170,7 @@
 
 @media (hover: hover) and (pointer: fine) {
     .blog-card:hover {
-        border-color: rgba(96, 165, 250, 0.3);
+        border-color: rgba(34, 211, 238, 0.4);
         transform: translateY(-4px);
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
     }
@@ -217,7 +217,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(96, 165, 250, 0.1), rgba(129, 140, 248, 0.1));
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(34, 211, 238, 0.1));
     opacity: 0;
     transition: opacity 0.3s ease;
 }
@@ -301,9 +301,9 @@
     text-transform: uppercase;
     font-weight: 600;
     letter-spacing: 0.5px;
-    background: rgba(96, 165, 250, 0.15);
-    color: var(--accent-primary);
-    border: 1px solid rgba(96, 165, 250, 0.3);
+    background: rgba(34, 211, 238, 0.15);
+    color: var(--bracket-color);
+    border: 1px solid rgba(34, 211, 238, 0.3);
 }
 
 .blog-title {
@@ -326,7 +326,7 @@
 }
 
 .blog-card:hover .blog-title {
-    color: var(--accent-primary);
+    color: var(--accent-teal);
 }
 
 .blog-excerpt {
@@ -373,7 +373,7 @@
 @media (hover: hover) and (pointer: fine) {
     .blog-link:hover {
         gap: 0.75rem;
-        background: rgba(96, 165, 250, 0.15);
+        background: rgba(34, 211, 238, 0.15);
         border-color: var(--accent-primary);
         transform: translateX(4px);
         text-decoration: none;
@@ -577,7 +577,7 @@
 
 @media (hover: hover) and (pointer: fine) {
     [data-theme="light"] .blog-card:hover {
-        border-color: var(--accent-primary);
+        border-color: #0891b2;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     }
 }
@@ -601,18 +601,22 @@
 [data-theme="light"] .blog-card-compact:hover {
     background-color: rgba(248, 250, 252, 1) !important;
     background-image: none !important;
-    border-color: rgba(37, 99, 235, 0.3) !important;
+    border-color: rgba(8, 145, 178, 0.4) !important;
 }
 
 [data-theme="light"] .blog-feed .blog-card:nth-child(3) {
     border-top-color: rgba(0, 0, 0, 0.12);
 }
 
+[data-theme="light"] .blog-card:hover .blog-title {
+    color: #0e7490;
+}
+
 /* Light mode blog type badges */
 [data-theme="light"] .blog-type {
-    background: rgba(37, 99, 235, 0.1);
-    color: #1e40af;
-    border-color: rgba(37, 99, 235, 0.3);
+    background: rgba(8, 145, 178, 0.1);
+    color: #0e7490;
+    border-color: rgba(8, 145, 178, 0.3);
 }
 
 /* Light mode blog tags */
@@ -623,9 +627,9 @@
 }
 
 [data-theme="light"] .tag:hover {
-    background: rgba(37, 99, 235, 0.08);
-    border-color: var(--accent-primary);
-    color: var(--accent-primary);
+    background: rgba(14, 116, 144, 0.08);
+    border-color: #0891b2;
+    color: #0e7490;
 }
 
 /* External Link Icon */
@@ -661,10 +665,10 @@
     font-size: 0.95rem;
     font-weight: 500;
     padding: 0.9rem 2rem;
-    background: linear-gradient(135deg, rgba(96, 165, 250, 0.08), rgba(129, 140, 248, 0.05));
-    border: 1px solid rgba(96, 165, 250, 0.3);
+    background: rgba(34, 211, 238, 0.08);
+    border: 1px solid rgba(34, 211, 238, 0.3);
     border-radius: 8px;
-    color: var(--accent-primary);
+    color: var(--accent-teal);
     cursor: pointer;
     transition: all 0.3s ease;
     letter-spacing: 0.02em;
@@ -672,10 +676,10 @@
 
 @media (hover: hover) and (pointer: fine) {
     .load-more-btn:hover {
-        background: linear-gradient(135deg, rgba(96, 165, 250, 0.15), rgba(129, 140, 248, 0.1));
-        border-color: var(--accent-primary);
+        background: rgba(34, 211, 238, 0.14);
+        border-color: var(--accent-teal);
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(96, 165, 250, 0.2);
+        box-shadow: 0 4px 12px rgba(34, 211, 238, 0.2);
     }
 }
 
@@ -688,15 +692,16 @@
 
 /* Light mode for load more button */
 [data-theme="light"] .load-more-btn {
-    background: rgba(37, 99, 235, 0.06);
-    border-color: rgba(37, 99, 235, 0.3);
+    color: #0e7490;
+    background: rgba(8, 145, 178, 0.06);
+    border-color: rgba(8, 145, 178, 0.3);
 }
 
 @media (hover: hover) and (pointer: fine) {
     [data-theme="light"] .load-more-btn:hover {
-        background: rgba(37, 99, 235, 0.1);
-        border-color: var(--accent-primary);
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+        background: rgba(8, 145, 178, 0.1);
+        border-color: #0891b2;
+        box-shadow: 0 4px 12px rgba(8, 145, 178, 0.15);
     }
 }
 

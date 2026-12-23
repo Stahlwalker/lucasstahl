@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 const roleCategories = [
 	{
 		title: "Developer Audience & Market Insight",
-		color: "purple",
+		color: "teal",
 		items: [
 			"Developer workflow research",
 			"Competitive + ecosystem intelligence",
@@ -18,7 +18,7 @@ const roleCategories = [
 	},
 	{
 		title: "Strategic Foundations",
-		color: "blue",
+		color: "pink",
 		items: [
 			"Developer value pillars",
 			"Technical positioning",
@@ -30,7 +30,7 @@ const roleCategories = [
 	},
 	{
 		title: "Messaging & Technical Narrative",
-		color: "green",
+		color: "teal",
 		items: [
 			"Developer messaging frameworks",
 			"Architecture + workflow explanations",
@@ -42,7 +42,7 @@ const roleCategories = [
 	},
 	{
 		title: "Activation & Adoption",
-		color: "yellow",
+		color: "pink",
 		items: [
 			"Decision frameworks, build logs, examples",
 			"Starter templates + repos",
@@ -54,7 +54,7 @@ const roleCategories = [
 	},
 	{
 		title: "Ecosystem, Community & Growth",
-		color: "pink",
+		color: "teal",
 		items: [
 			"Community engagement",
 			"Integration + partner ecosystem support",
@@ -70,7 +70,7 @@ const roleCategories = [
 const techStackCategories = [
 	{
 		title: "IDE & Development Workflow",
-		color: "green",
+		color: "teal",
 		items: [
 			"Cursor — background agents, parallel development",
 			"Claude Code — local CLI, iteration + debugging with file system access",
@@ -83,7 +83,7 @@ const techStackCategories = [
 	},
 	{
 		title: "AI & Research Tools",
-		color: "cyan",
+		color: "pink",
 		items: [
 			"ChatGPT — projects, connectors, early research",
 			"Gemini — search, visual references",
@@ -95,7 +95,7 @@ const techStackCategories = [
 	},
 	{
 		title: "Design & Systems Thinking",
-		color: "purple",
+		color: "teal",
 		items: [
 			"Figma — layout + prototyping",
 			"Excalidraw — whiteboarding + flow sketching",
@@ -104,7 +104,7 @@ const techStackCategories = [
 	},
 	{
 		title: "Content & Documentation",
-		color: "blue",
+		color: "pink",
 		items: [
 			"Notion — writing, drafts, specs, ideas",
 			"GitHub — examples, starters, templates",
@@ -114,7 +114,7 @@ const techStackCategories = [
 	},
 	{
 		title: "Marketing & SEO Stack",
-		color: "yellow",
+		color: "teal",
 		items: [
 			"Ahrefs — competitive + keyword research",
 			"SurferSEO — on-page structure",
@@ -124,7 +124,7 @@ const techStackCategories = [
 	},
 	{
 		title: "Analytics & Reporting",
-		color: "indigo",
+		color: "pink",
 		items: [
 			"PostHog — web + activation analytics",
 			"FullStory — journey + behavioral insight",
@@ -135,7 +135,7 @@ const techStackCategories = [
 	},
 	{
 		title: "Enablement & Sales Alignment",
-		color: "pink",
+		color: "teal",
 		items: [
 			"Gong — customer calls + theme detection",
 			"WorkRamp — internal education",
@@ -145,7 +145,7 @@ const techStackCategories = [
 	},
 	{
 		title: "Collaboration Stack",
-		color: "orange",
+		color: "pink",
 		items: [
 			"Notion — async writing + collaboration",
 			"Slack — communication + save-for-later workflow",
@@ -159,7 +159,7 @@ const techStackCategories = [
 const sections = [
 	{
 		title: "KPIs & Metrics",
-		color: "blue",
+		color: "teal",
 		hasCategories: true,
 		categories: [
 			{
@@ -195,7 +195,7 @@ const sections = [
 	},
 	{
 		title: "Content & Distribution",
-		color: "yellow",
+		color: "pink",
 		hasCategories: true,
 		categories: [
 			{
@@ -229,7 +229,7 @@ const sections = [
 	},
 	{
 		title: "People to Follow",
-		color: "orange",
+		color: "teal",
 		hasExperts: true,
 		experts: [
 			{ name: "Hank Taylor", handle: "@theHankTaylor", url: "https://x.com/theHankTaylor" },
@@ -242,7 +242,7 @@ const sections = [
 	},
 	{
 		title: "Resources",
-		color: "indigo",
+		color: "pink",
 		hasResources: true,
 		resources: [
 			{ name: "Developer-Led Links Repository", url: "github.com/developer-led/links" },
@@ -415,8 +415,8 @@ const sections = [
 		right: 0;
 		bottom: 0;
 		background-image:
-			repeating-linear-gradient(90deg, rgba(96, 165, 250, 0.02) 0px, transparent 1px, transparent 40px, rgba(96, 165, 250, 0.02) 41px),
-			repeating-linear-gradient(0deg, rgba(96, 165, 250, 0.02) 0px, transparent 1px, transparent 40px, rgba(96, 165, 250, 0.02) 41px);
+			repeating-linear-gradient(90deg, rgba(34, 211, 238, 0.02) 0px, transparent 1px, transparent 40px, rgba(34, 211, 238, 0.02) 41px),
+			repeating-linear-gradient(0deg, rgba(34, 211, 238, 0.02) 0px, transparent 1px, transparent 40px, rgba(34, 211, 238, 0.02) 41px);
 		pointer-events: none;
 		z-index: 0;
 	}
@@ -432,7 +432,7 @@ const sections = [
 		top: 0;
 		z-index: 100;
 		background: var(--bg-primary);
-		border-bottom: 2px solid var(--accent-primary);
+		border-bottom: 2px solid var(--accent-teal);
 		padding: 1.5rem 2rem;
 		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 	}
@@ -450,14 +450,14 @@ const sections = [
 		font-family: 'Fira Code', monospace;
 		font-size: 2rem;
 		font-weight: 600;
-		color: var(--accent-primary);
+		color: var(--bracket-color);
 		margin: 0;
 		letter-spacing: -0.5px;
 	}
 
 	.cheatsheet-title::before {
 		content: '> ';
-		color: var(--code-keyword);
+		color: #ec4899;
 	}
 
 	.header-controls {
@@ -469,7 +469,7 @@ const sections = [
 	.home-btn,
 	.theme-toggle-btn {
 		background: var(--bg-secondary);
-		border: 2px solid var(--accent-primary);
+		border: 2px solid var(--accent-teal);
 		color: var(--text-primary);
 		padding: 0.75rem;
 		border-radius: 8px;
@@ -486,10 +486,10 @@ const sections = [
 
 	.home-btn:hover,
 	.theme-toggle-btn:hover {
-		background: var(--accent-primary);
+		background: var(--accent-teal);
 		color: var(--bg-primary);
 		transform: translateY(-2px);
-		box-shadow: 0 4px 12px rgba(96, 165, 250, 0.3);
+		box-shadow: 0 4px 12px rgba(34, 211, 238, 0.3);
 	}
 
 	.home-btn :global(.icon-svg svg),
@@ -499,7 +499,7 @@ const sections = [
 	}
 
 	.download-btn {
-		background: var(--accent-primary);
+		background: var(--accent-teal);
 		border: none;
 		color: var(--bg-primary);
 		padding: 0.75rem 1.5rem;
@@ -516,9 +516,9 @@ const sections = [
 	}
 
 	.download-btn:hover {
-		background: var(--accent-secondary);
+		background: #06b6d4;
 		transform: translateY(-2px);
-		box-shadow: 0 4px 12px rgba(96, 165, 250, 0.4);
+		box-shadow: 0 4px 12px rgba(34, 211, 238, 0.4);
 	}
 
 	.download-btn i {
@@ -541,14 +541,14 @@ const sections = [
 		font-family: 'Fira Code', monospace;
 		font-size: 1.25rem;
 		font-weight: 700;
-		color: var(--accent-primary);
+		color: var(--bracket-color);
 		margin: 0 0 1rem 0;
 		padding: 0.5rem 1rem;
-		background: rgba(96, 165, 250, 0.1);
-		border: 2px solid var(--accent-primary);
+		background: rgba(34, 211, 238, 0.1);
+		border: 2px solid var(--accent-teal);
 		border-radius: 6px;
 		text-align: center;
-		box-shadow: 0 1px 3px rgba(96, 165, 250, 0.1);
+		box-shadow: 0 1px 3px rgba(34, 211, 238, 0.1);
 		position: relative;
 		overflow: visible;
 	}
@@ -561,7 +561,7 @@ const sections = [
 		transform: translateX(-50%);
 		width: 60%;
 		height: 2px;
-		background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+		background: linear-gradient(90deg, transparent, var(--accent-teal), transparent);
 		opacity: 0.5;
 	}
 
@@ -601,11 +601,11 @@ const sections = [
 		left: 0;
 		width: 100%;
 		height: 100%;
-		background: linear-gradient(135deg, transparent 0%, rgba(96, 165, 250, 0.03) 100%);
+		background: linear-gradient(135deg, transparent 0%, rgba(34, 211, 238, 0.03) 100%);
 		pointer-events: none;
 	}
 
-	.role-purple::before { background: var(--accent-purple); }
+	.role-teal::before { background: var(--accent-teal); }
 	.role-blue::before { background: var(--accent-blue); }
 	.role-green::before { background: var(--accent-green); }
 	.role-yellow::before { background: var(--accent-yellow); }
@@ -615,9 +615,9 @@ const sections = [
 	.role-orange::before { background: #f97316; }
 
 	.role-card:hover {
-		border-color: var(--accent-primary);
+		border-color: var(--accent-teal);
 		transform: translateY(-2px) scale(1.01);
-		box-shadow: 0 8px 24px rgba(96, 165, 250, 0.25);
+		box-shadow: 0 8px 24px rgba(34, 211, 238, 0.25);
 	}
 
 	.role-card:hover::before {
@@ -628,10 +628,10 @@ const sections = [
 		font-family: 'Fira Code', monospace;
 		font-size: 0.95rem;
 		font-weight: 700;
-		color: var(--accent-purple);
+		color: var(--bracket-color);
 		margin: 0 0 0.75rem 0;
 		padding-bottom: 0.5rem;
-		border-bottom: 2px solid var(--accent-purple);
+		border-bottom: 2px solid var(--accent-teal);
 		line-height: 1.2;
 		min-height: 2.4rem;
 	}
@@ -664,7 +664,7 @@ const sections = [
 		left: 0;
 		top: 50%;
 		transform: translateY(-50%);
-		color: var(--accent-primary);
+		color: #ec4899;
 		font-weight: bold;
 		font-size: 0.9rem;
 		line-height: 1;
@@ -734,18 +734,18 @@ const sections = [
 		left: 0;
 		right: 0;
 		height: 4px;
-		background: var(--accent-primary);
+		background: var(--accent-teal);
 		opacity: 0.7;
 	}
 
 	.cheatsheet-section:hover {
-		border-color: var(--accent-primary);
+		border-color: var(--accent-teal);
 		transform: translateY(-4px);
-		box-shadow: 0 8px 24px rgba(96, 165, 250, 0.2);
+		box-shadow: 0 8px 24px rgba(34, 211, 238, 0.2);
 	}
 
 	/* Section Colors */
-	.section-purple::before { background: var(--accent-purple); }
+	.section-teal::before { background: var(--accent-teal); }
 	.section-blue::before { background: var(--accent-blue); }
 	.section-green::before { background: var(--accent-green); }
 	.section-yellow::before { background: var(--accent-yellow); }
@@ -764,7 +764,7 @@ const sections = [
 		font-family: 'Fira Code', monospace;
 		font-size: 1.25rem;
 		font-weight: 600;
-		color: var(--accent-primary);
+		color: var(--bracket-color);
 		margin: 0 0 1rem 0;
 		padding-bottom: 0.75rem;
 		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -796,7 +796,7 @@ const sections = [
 		content: '→';
 		position: absolute;
 		left: 0;
-		color: var(--accent-primary);
+		color: #ec4899;
 		font-weight: bold;
 	}
 
@@ -818,14 +818,14 @@ const sections = [
 		background: var(--bg-tertiary);
 		padding: 1rem;
 		border-radius: 8px;
-		border-left: 3px solid var(--accent-primary);
+		border-left: 3px solid var(--accent-teal);
 	}
 
 	.category-title {
 		font-family: 'Fira Code', monospace;
 		font-size: 0.95rem;
 		font-weight: 600;
-		color: var(--accent-purple);
+		color: var(--bracket-color);
 		margin: 0 0 0.5rem 0;
 		text-transform: uppercase;
 		letter-spacing: 0.5px;
@@ -851,7 +851,7 @@ const sections = [
 	}
 
 	.expert-handle {
-		color: var(--accent-primary);
+		color: var(--bracket-color);
 		font-family: 'Fira Code', monospace;
 		font-size: 0.85rem;
 		text-decoration: none;
@@ -859,7 +859,7 @@ const sections = [
 	}
 
 	.expert-handle:hover {
-		color: var(--accent-secondary);
+		color: #db2777;
 	}
 
 	/* Resources */
@@ -882,7 +882,7 @@ const sections = [
 
 	.resource-url {
 		display: block;
-		color: var(--accent-primary);
+		color: var(--bracket-color);
 		font-family: 'Fira Code', monospace;
 		font-size: 0.8rem;
 		text-decoration: none;
@@ -890,7 +890,7 @@ const sections = [
 	}
 
 	.resource-url:hover {
-		color: var(--accent-secondary);
+		color: #db2777;
 		text-decoration: underline;
 	}
 
@@ -910,13 +910,13 @@ const sections = [
 	}
 
 	.cheatsheet-footer a {
-		color: var(--accent-primary);
+		color: var(--bracket-color);
 		text-decoration: none;
 		transition: color 0.3s ease;
 	}
 
 	.cheatsheet-footer a:hover {
-		color: var(--accent-secondary);
+		color: #db2777;
 		text-decoration: underline;
 	}
 
@@ -1192,10 +1192,10 @@ const sections = [
 
 	/* Light Mode Overrides */
 	[data-theme="light"] .section-header {
-		background: rgba(37, 99, 235, 0.08);
-		color: var(--accent-primary);
-		box-shadow: 0 1px 3px rgba(37, 99, 235, 0.1);
-		border-color: var(--accent-primary);
+		background: rgba(8, 145, 178, 0.08);
+		color: var(--bracket-color);
+		box-shadow: 0 1px 3px rgba(8, 145, 178, 0.1);
+		border-color: var(--accent-teal);
 	}
 
 	[data-theme="light"] .role-card {
@@ -1205,8 +1205,8 @@ const sections = [
 	}
 
 	[data-theme="light"] .role-card:hover {
-		border-color: var(--accent-primary);
-		box-shadow: 0 8px 24px rgba(37, 99, 235, 0.15);
+		border-color: var(--accent-teal);
+		box-shadow: 0 8px 24px rgba(8, 145, 178, 0.15);
 	}
 
 	[data-theme="light"] .cheatsheet-section {
@@ -1215,8 +1215,8 @@ const sections = [
 	}
 
 	[data-theme="light"] .cheatsheet-section:hover {
-		border-color: var(--accent-primary);
-		box-shadow: 0 8px 24px rgba(37, 99, 235, 0.15);
+		border-color: var(--accent-teal);
+		box-shadow: 0 8px 24px rgba(8, 145, 178, 0.15);
 	}
 
 	[data-theme="light"] .category {

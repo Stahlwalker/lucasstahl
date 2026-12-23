@@ -7,17 +7,18 @@
     --bg-tertiary: #162544;
     --text-primary: #e4e4e7;
     --text-secondary: #a1a1aa;
-    --accent-primary: #60a5fa;
-    --accent-secondary: #818cf8;
+    --accent-primary: #22d3ee;
+    --accent-secondary: #06b6d4;
     --accent-yellow: #fbbf24;
     --accent-green: #34d399;
-    --accent-blue: #60a5fa;
-    --accent-purple: #a855f7;
+    --accent-blue: #22d3ee;
+    --accent-purple: #f472b6;
     --accent-teal: #22d3ee;
-    --code-keyword: #c792ea;
-    --code-string: #c3e88d;
-    --code-property: #82aaff;
-    --code-comment: #697098;
+    --bracket-color: #22d3ee;
+    --code-keyword: #f472b6;
+    --code-string: #a3be8c;
+    --code-property: #8fbcbb;
+    --code-comment: #616e88;
 }
 
 /* Light mode colors */
@@ -27,16 +28,17 @@
     --bg-tertiary: #f1f5f9;
     --text-primary: #0f172a;
     --text-secondary: #475569;
-    --accent-primary: #2563eb;
-    --accent-secondary: #4f46e5;
+    --accent-primary: #0e7490;
+    --accent-secondary: #155e75;
     --accent-yellow: #d97706;
     --accent-green: #059669;
-    --accent-blue: #2563eb;
-    --accent-purple: #7c3aed;
+    --accent-blue: #0e7490;
+    --accent-purple: #be185d;
     --accent-teal: #0891b2;
-    --code-keyword: #9333ea;
+    --bracket-color: #0e7490;
+    --code-keyword: #be185d;
     --code-string: #15803d;
-    --code-property: #0369a1;
+    --code-property: #0e7490;
     --code-comment: #64748b;
 }
 
@@ -51,7 +53,7 @@ body {
     /* Soft, off-center color wash; halftone dots live in body::before */
     background-image:
         radial-gradient(ellipse 70% 55% at 12% 0%, rgba(34, 211, 238, 0.10), transparent 70%),
-        radial-gradient(ellipse 60% 50% at 95% 100%, rgba(129, 140, 248, 0.08), transparent 70%);
+        radial-gradient(ellipse 60% 50% at 95% 100%, rgba(34, 211, 238, 0.08), transparent 70%);
     background-attachment: fixed, fixed;
     color: var(--text-primary);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -314,7 +316,7 @@ body {
     left: 0;
     width: 0;
     height: 2px;
-    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.7));
     border-radius: 2px;
     animation: borderTravel 4s linear infinite;
 }
@@ -409,6 +411,9 @@ body {
 .code-string {
     color: var(--code-string);
 }
+
+/* Home hero (dark mode): variable names use Nord's light blue; the other syntax colors come from the --code-* tokens. */
+html:not([data-theme="light"]) .code-greeting .code-var { color: #88c0d0; }
 
 .code-indent {
     padding-left: 2rem;
@@ -630,7 +635,7 @@ body {
 @media (hover: hover) and (pointer: fine) {
     .footer-social a:hover {
         color: var(--accent-primary) !important;
-        background: rgba(96, 165, 250, 0.15);
+        background: rgba(34, 211, 238, 0.15);
         transform: translateY(-3px);
     }
 }
@@ -687,7 +692,7 @@ body {
 }
 
 .code-bracket {
-    color: var(--accent-primary);
+    color: var(--bracket-color);
     font-weight: 700;
     letter-spacing: 0.05em;
     font-variant-ligatures: none;
@@ -743,7 +748,7 @@ body {
 
 @media (hover: hover) and (pointer: fine) {
     .feed-item-link:hover .feed-item {
-        border-color: rgba(96, 165, 250, 0.3);
+        border-color: rgba(34, 211, 238, 0.4);
         transform: translateY(-4px);
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
     }
@@ -772,7 +777,7 @@ body {
 .feed-bg-1 .shape-1 {
     width: 300px;
     height: 300px;
-    background: radial-gradient(circle, rgba(96, 165, 250, 0.3), transparent);
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.3), transparent);
     top: -100px;
     right: -50px;
     animation-delay: 0s;
@@ -781,7 +786,7 @@ body {
 .feed-bg-1 .shape-2 {
     width: 200px;
     height: 200px;
-    background: radial-gradient(circle, rgba(129, 140, 248, 0.2), transparent);
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.2), transparent);
     bottom: -50px;
     left: 20%;
     animation-delay: -5s;
@@ -790,7 +795,7 @@ body {
 .feed-bg-2 .shape-1 {
     width: 250px;
     height: 250px;
-    background: radial-gradient(circle, rgba(168, 85, 247, 0.3), transparent);
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.3), transparent);
     top: -80px;
     left: -50px;
     animation-delay: -3s;
@@ -890,15 +895,15 @@ body {
 }
 
 .type-project {
-    background: rgba(96, 165, 250, 0.15);
+    background: rgba(34, 211, 238, 0.15);
     color: var(--accent-primary);
-    border: 1px solid rgba(96, 165, 250, 0.3);
+    border: 1px solid rgba(34, 211, 238, 0.3);
 }
 
 .type-code {
-    background: rgba(168, 85, 247, 0.15);
-    color: #c792ea;
-    border: 1px solid rgba(168, 85, 247, 0.3);
+    background: rgba(236, 72, 153, 0.15);
+    color: #f472b6;
+    border: 1px solid rgba(236, 72, 153, 0.3);
 }
 
 .type-article {
@@ -955,9 +960,9 @@ body {
 @media (hover: hover) and (pointer: fine) {
     .tag:hover {
         transform: none;
-        background: rgba(96, 165, 250, 0.1);
-        border-color: var(--accent-primary);
-        color: var(--accent-primary);
+        background: rgba(34, 211, 238, 0.1);
+        border-color: var(--accent-teal);
+        color: var(--accent-teal);
     }
 }
 
@@ -974,15 +979,15 @@ body {
     gap: 0.4rem;
     transition: all 0.3s ease;
     padding: 0.5rem 1rem;
-    background: rgba(96, 165, 250, 0.1);
+    background: rgba(34, 211, 238, 0.1);
     border-radius: 6px;
-    border: 1px solid rgba(96, 165, 250, 0.2);
+    border: 1px solid rgba(34, 211, 238, 0.2);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .feed-link:hover {
         gap: 0.75rem;
-        background: rgba(96, 165, 250, 0.15);
+        background: rgba(34, 211, 238, 0.15);
         border-color: var(--accent-primary);
         transform: translateX(4px);
     }
@@ -1033,8 +1038,8 @@ body {
 .github-cta {
     margin: 3rem 0;
     padding: 3rem 2rem;
-    background: linear-gradient(135deg, rgba(96, 165, 250, 0.1), rgba(129, 140, 248, 0.1));
-    border: 2px solid rgba(96, 165, 250, 0.3);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.08), rgba(34, 211, 238, 0.03));
+    border: 2px solid rgba(34, 211, 238, 0.3);
     border-radius: 16px;
     text-align: center;
     position: relative;
@@ -1049,7 +1054,7 @@ body {
     left: -50%;
     width: 200%;
     height: 200%;
-    background: radial-gradient(circle, rgba(96, 165, 250, 0.1) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.1) 0%, transparent 70%);
     animation: pulse 8s ease-in-out infinite;
 }
 
@@ -1071,7 +1076,7 @@ body {
 
 .github-icon {
     font-size: 4rem;
-    color: var(--accent-primary);
+    color: var(--accent-teal);
     margin-bottom: 1rem;
     animation: float 3s ease-in-out infinite;
 }
@@ -1116,7 +1121,7 @@ body {
     .btn-github:hover {
         background: linear-gradient(135deg, #1a1e22, #0d1117);
         transform: translateY(-4px);
-        box-shadow: 0 10px 30px rgba(96, 165, 250, 0.3);
+        box-shadow: 0 10px 30px rgba(34, 211, 238, 0.3);
         border-color: var(--accent-primary);
     }
 }
@@ -1477,7 +1482,7 @@ html {
 
 @media (hover: hover) and (pointer: fine) {
     .theme-toggle:hover {
-        background: rgba(96, 165, 250, 0.15);
+        background: rgba(34, 211, 238, 0.15);
         border-color: var(--accent-primary);
         transform: translateY(-6px);
     }
@@ -1501,7 +1506,7 @@ html {
     background-color: transparent;
     background-image:
         radial-gradient(ellipse 70% 55% at 12% 0%, rgba(8, 145, 178, 0.10), transparent 70%),
-        radial-gradient(ellipse 60% 50% at 95% 100%, rgba(99, 102, 241, 0.07), transparent 70%);
+        radial-gradient(ellipse 60% 50% at 95% 100%, rgba(34, 211, 238, 0.07), transparent 70%);
     background-attachment: fixed, fixed;
 }
 
@@ -1538,7 +1543,7 @@ body::before {
 }
 
 [data-theme="light"] .theme-toggle:hover {
-    background: rgba(37, 99, 235, 0.1);
+    background: rgba(8, 145, 178, 0.1);
     border-color: var(--accent-primary);
 }
 
@@ -1589,7 +1594,7 @@ body,
 }
 
 [data-theme="light"] .code-greeting::before {
-    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.55));
 }
 
 /* Light mode footer */
@@ -1602,7 +1607,7 @@ body,
 }
 
 [data-theme="light"] .footer-social a:hover {
-    background: rgba(37, 99, 235, 0.1);
+    background: rgba(8, 145, 178, 0.1);
 }
 
 /* Light mode feed items - increase contrast */
@@ -1614,7 +1619,7 @@ body,
 
 @media (hover: hover) and (pointer: fine) {
     [data-theme="light"] .feed-item-link:hover .feed-item {
-        border-color: var(--accent-primary);
+        border-color: #0891b2;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     }
 }
@@ -1630,9 +1635,9 @@ body,
 @media (hover: hover) and (pointer: fine) {
     [data-theme="light"] .tag:hover {
         transform: none;
-        background: rgba(37, 99, 235, 0.08);
-        border-color: var(--accent-primary);
-        color: var(--accent-primary);
+        background: rgba(14, 116, 144, 0.08);
+        border-color: #0891b2;
+        color: #0e7490;
     }
 }
 
@@ -1640,6 +1645,20 @@ body,
 /* Light mode featured content section */
 [data-theme="light"] .featured-content {
     background-color: transparent;
+}
+
+/* Light mode GitHub CTA */
+[data-theme="light"] .github-cta {
+    background: linear-gradient(135deg, rgba(8, 145, 178, 0.08), rgba(8, 145, 178, 0.03));
+    border-color: rgba(8, 145, 178, 0.35);
+}
+
+[data-theme="light"] .github-cta::before {
+    background: radial-gradient(circle, rgba(8, 145, 178, 0.08) 0%, transparent 70%);
+}
+
+[data-theme="light"] .github-icon {
+    color: #0e7490;
 }
 
 /* Light mode CTA section */

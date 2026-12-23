@@ -21,8 +21,8 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 1rem;
-    background: rgba(59, 130, 246, 0.15);
-    border: 1.5px solid rgba(59, 130, 246, 0.4);
+    background: rgba(34, 211, 238, 0.15);
+    border: 1.5px solid rgba(34, 211, 238, 0.4);
     border-radius: 100px;
     font-family: 'Fira Code', monospace;
     font-size: 0.75rem;
@@ -34,7 +34,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #3b82f6;
+    background: var(--accent-teal);
     animation: pulse-live 2s ease-in-out infinite;
 }
 
@@ -50,7 +50,7 @@
 }
 
 .badge-text {
-    color: #3b82f6;
+    color: var(--bracket-color);
 }
 
 .status-hero-title {
@@ -193,7 +193,7 @@
 
 .system-icon {
     font-size: 1.125rem;
-    color: var(--accent-primary);
+    color: var(--bracket-color);
     width: 20px;
     text-align: center;
 }
@@ -201,7 +201,7 @@
 .system-icon.icon-svg svg {
     width: 1.5rem;
     height: 1.5rem;
-    fill: var(--accent-primary);
+    fill: var(--accent-teal);
 }
 
 .system-dots {
@@ -240,9 +240,9 @@
 }
 
 .system-item[data-status="active"] .system-status {
-    background: rgba(59, 130, 246, 0.15);
-    border: 1px solid rgba(59, 130, 246, 0.4);
-    color: #3b82f6;
+    background: rgba(34, 211, 238, 0.15);
+    border: 1px solid rgba(34, 211, 238, 0.4);
+    color: var(--bracket-color);
 }
 
 .system-item[data-status="nominal"] .system-status {
@@ -273,6 +273,37 @@
     background: rgba(239, 68, 68, 0.15);
     border: 1px solid rgba(239, 68, 68, 0.4);
     color: #ef4444;
+}
+
+/* System icons match their status color */
+.system-item[data-status="operational"] .system-icon,
+.system-item[data-status="operational"] .system-icon.icon-svg svg {
+    color: #22c55e;
+    fill: #22c55e;
+}
+
+.system-item[data-status="stable"] .system-icon,
+.system-item[data-status="stable"] .system-icon.icon-svg svg {
+    color: #10b981;
+    fill: #10b981;
+}
+
+.system-item[data-status="updating"] .system-icon,
+.system-item[data-status="updating"] .system-icon.icon-svg svg {
+    color: #fbbf24;
+    fill: #fbbf24;
+}
+
+.system-item[data-status="rate-limited"] .system-icon,
+.system-item[data-status="rate-limited"] .system-icon.icon-svg svg {
+    color: #f59e0b;
+    fill: #f59e0b;
+}
+
+.system-item[data-status="degraded"] .system-icon,
+.system-item[data-status="degraded"] .system-icon.icon-svg svg {
+    color: #ef4444;
+    fill: #ef4444;
 }
 
 /* Incidents Section */
@@ -380,7 +411,7 @@
     font-family: 'Fira Code', monospace;
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--accent-primary);
+    color: var(--bracket-color);
 }
 
 .timeline-message {
@@ -423,7 +454,7 @@
 }
 
 .legend-indicator.active {
-    background: #3b82f6;
+    background: var(--accent-teal);
 }
 
 .legend-indicator.nominal {
@@ -471,7 +502,7 @@
 
 .performance-link:hover .performance-card {
     background: rgba(255, 255, 255, 0.05);
-    border-color: var(--accent-primary);
+    border-color: var(--accent-teal);
 }
 
 .performance-icon {
@@ -480,9 +511,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(96, 165, 250, 0.1);
+    background: rgba(34, 211, 238, 0.1);
     border-radius: 8px;
-    color: var(--accent-primary);
+    color: var(--bracket-color);
     font-size: 1.25rem;
     flex-shrink: 0;
 }
@@ -490,7 +521,7 @@
 .performance-icon .icon-svg svg {
     width: 1.5rem;
     height: 1.5rem;
-    fill: var(--accent-primary);
+    fill: var(--accent-teal);
 }
 
 .performance-info {
@@ -526,7 +557,7 @@
 
 .performance-link:hover .performance-arrow {
     transform: translateX(4px);
-    color: var(--accent-primary);
+    color: var(--bracket-color);
 }
 
 /* Light mode performance card */
@@ -664,7 +695,7 @@
 }
 
 [data-theme="light"] .system-item:hover {
-    border-color: rgba(96, 165, 250, 0.3);
+    border-color: rgba(34, 211, 238, 0.3);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
@@ -703,3 +734,23 @@
 [data-theme="light"] .incident-status.resolved {
     color: #0f6b2f;
 }
+
+/* Light mode status icon colors */
+[data-theme="light"] .system-item[data-status="operational"] .system-icon,
+[data-theme="light"] .system-item[data-status="operational"] .system-icon.icon-svg svg {
+    color: #0f6b2f;
+    fill: #0f6b2f;
+}
+
+[data-theme="light"] .system-item[data-status="updating"] .system-icon,
+[data-theme="light"] .system-item[data-status="updating"] .system-icon.icon-svg svg {
+    color: #a16207;
+    fill: #a16207;
+}
+
+[data-theme="light"] .system-item[data-status="degraded"] .system-icon,
+[data-theme="light"] .system-item[data-status="degraded"] .system-icon.icon-svg svg {
+    color: #b91c1c;
+    fill: #b91c1c;
+}
+

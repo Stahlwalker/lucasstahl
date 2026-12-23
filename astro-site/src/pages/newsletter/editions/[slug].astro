@@ -285,7 +285,7 @@ const formatMonth = (date: string) =>
   .bg-shape.shape-1 {
     width: 400px;
     height: 400px;
-    background: linear-gradient(135deg, rgba(96, 165, 250, 0.3), rgba(59, 130, 246, 0.2));
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.3), rgba(34, 211, 238, 0.2));
     top: -100px;
     left: -100px;
     animation-delay: 0s;
@@ -294,7 +294,7 @@ const formatMonth = (date: string) =>
   .bg-shape.shape-2 {
     width: 350px;
     height: 350px;
-    background: linear-gradient(135deg, rgba(147, 51, 234, 0.2), rgba(96, 165, 250, 0.3));
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(34, 211, 238, 0.3));
     bottom: -80px;
     right: -80px;
     animation-delay: 7s;
@@ -303,7 +303,7 @@ const formatMonth = (date: string) =>
   .bg-shape.shape-3 {
     width: 300px;
     height: 300px;
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.3));
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(8, 145, 178, 0.3));
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -314,8 +314,8 @@ const formatMonth = (date: string) =>
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(96, 165, 250, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(96, 165, 250, 0.05) 1px, transparent 1px);
+      linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
     background-size: 50px 50px;
     opacity: 0.3;
   }
@@ -386,7 +386,7 @@ const formatMonth = (date: string) =>
     font-family: 'Fira Code', monospace;
     font-size: 0.75rem;
     font-weight: 600;
-    color: #818cf8;
+    color: var(--accent-purple);
     letter-spacing: 2px;
     text-transform: uppercase;
     margin: 0 0 0.75rem 0;
@@ -411,7 +411,7 @@ const formatMonth = (date: string) =>
   .edition-card {
     background: var(--bg-secondary);
     border-radius: 16px;
-    border: 1px solid rgba(96, 165, 250, 0.15);
+    border: 1px solid rgba(34, 211, 238, 0.15);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
     margin-bottom: 2.5rem;
     overflow: hidden;
@@ -441,7 +441,7 @@ const formatMonth = (date: string) =>
 
   .edition-content :global(h2::before) {
     content: '//';
-    color: #60a5fa;
+    color: var(--bracket-color);
     margin-right: 0.5rem;
     opacity: 0.6;
   }
@@ -453,7 +453,7 @@ const formatMonth = (date: string) =>
     left: 0;
     width: 60px;
     height: 3px;
-    background: linear-gradient(90deg, #60a5fa 0%, #a855f7 100%);
+    background: linear-gradient(90deg, var(--accent-teal) 0%, var(--accent-teal) 100%);
     border-radius: 2px;
   }
 
@@ -481,15 +481,15 @@ const formatMonth = (date: string) =>
     color: var(--text-secondary);
     line-height: 1.6;
     padding: 1rem;
-    background: rgba(96, 165, 250, 0.05);
+    background: rgba(34, 211, 238, 0.05);
     border-radius: 6px;
-    border-left: 3px solid #60a5fa;
+    border-left: 3px solid var(--accent-teal);
     transition: all 0.2s ease;
   }
 
   .edition-content :global(li:hover) {
-    background: rgba(96, 165, 250, 0.08);
-    border-left-color: #a855f7;
+    background: rgba(34, 211, 238, 0.08);
+    border-left-color: #ec4899;
   }
 
   /* List items with thumbnails — image left, text right */
@@ -526,13 +526,13 @@ const formatMonth = (date: string) =>
   }
 
   .edition-content :global(a) {
-    color: #818cf8;
+    color: var(--bracket-color);
     text-decoration: none;
     transition: color 0.2s ease;
   }
 
   .edition-content :global(a:hover) {
-    color: #a855f7;
+    color: var(--accent-purple);
   }
 
   .edition-content :global(strong) {
@@ -556,7 +556,7 @@ const formatMonth = (date: string) =>
   .edition-content :global(code) {
     font-family: 'Fira Code', monospace;
     font-size: 0.875em;
-    background: rgba(96, 165, 250, 0.1);
+    background: rgba(34, 211, 238, 0.1);
     padding: 0.125rem 0.375rem;
     border-radius: 4px;
     color: var(--text-primary);
@@ -566,7 +566,7 @@ const formatMonth = (date: string) =>
     border: 0;
     height: 3px;
     width: 60px;
-    background: linear-gradient(90deg, #60a5fa 0%, #a855f7 100%);
+    background: linear-gradient(90deg, var(--accent-teal) 0%, var(--accent-teal) 100%);
     border-radius: 2px;
     margin: 2.5rem 0;
   }
@@ -584,7 +584,7 @@ const formatMonth = (date: string) =>
     gap: 0.35rem;
     padding: 1.25rem 1.5rem;
     background: var(--bg-secondary);
-    border: 1px solid rgba(96, 165, 250, 0.15);
+    border: 1px solid rgba(34, 211, 238, 0.15);
     border-radius: 12px;
     text-decoration: none;
     transition: all 0.2s ease;
@@ -604,9 +604,9 @@ const formatMonth = (date: string) =>
   }
 
   .edition-nav-link:hover {
-    border-color: rgba(96, 165, 250, 0.5);
+    border-color: rgba(34, 211, 238, 0.5);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(96, 165, 250, 0.12);
+    box-shadow: 0 6px 20px rgba(34, 211, 238, 0.12);
   }
 
   .edition-nav-next {
@@ -618,7 +618,7 @@ const formatMonth = (date: string) =>
     font-family: 'Fira Code', monospace;
     font-size: 0.75rem;
     font-weight: 600;
-    color: #818cf8;
+    color: var(--accent-purple);
     letter-spacing: 1px;
     text-transform: uppercase;
   }
@@ -640,16 +640,16 @@ const formatMonth = (date: string) =>
   }
 
   :global([data-theme="light"]) .edition-nav-link {
-    border: 1.5px solid rgba(14, 165, 233, 0.35);
+    border: 1.5px solid rgba(8, 145, 178, 0.35);
   }
 
   :global([data-theme="light"]) .edition-nav-link:hover {
-    border-color: rgba(14, 165, 233, 0.7);
-    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.15);
+    border-color: rgba(8, 145, 178, 0.7);
+    box-shadow: 0 6px 20px rgba(8, 145, 178, 0.15);
   }
 
   :global([data-theme="light"]) .edition-nav-label {
-    color: #7c3aed;
+    color: #be185d;
   }
 
   /* CTA */
@@ -659,7 +659,7 @@ const formatMonth = (date: string) =>
     padding: 2rem;
     background: var(--bg-secondary);
     border-radius: 12px;
-    border: 1px solid rgba(96, 165, 250, 0.1);
+    border: 1px solid rgba(34, 211, 238, 0.1);
   }
 
   .edition-cta-text {
@@ -702,41 +702,41 @@ const formatMonth = (date: string) =>
 
   /* Light mode — closer to email design */
   :global([data-theme="light"]) .edition-label {
-    color: #7c3aed;
+    color: #be185d;
   }
 
   :global([data-theme="light"]) .edition-content :global(a) {
-    color: #4338ca;
+    color: #0e7490;
   }
 
   :global([data-theme="light"]) .edition-content :global(a:hover) {
-    color: #a855f7;
+    color: var(--accent-purple);
   }
 
   :global([data-theme="light"]) .edition-content :global(li) {
     background: #f8fafc;
-    border-left-color: #60a5fa;
+    border-left-color: var(--accent-teal);
   }
 
   :global([data-theme="light"]) .edition-content :global(li:hover) {
     background: #f1f5f9;
-    border-left-color: #a855f7;
+    border-left-color: #ec4899;
   }
 
   :global([data-theme="light"]) .edition-cta {
-    border: 1.5px solid rgba(14, 165, 233, 0.35);
+    border: 1.5px solid rgba(8, 145, 178, 0.35);
   }
 
   :global([data-theme="light"]) .edition-cta-button {
-    background-color: rgba(14, 165, 233, 0.1);
-    border: 1.5px solid rgba(14, 165, 233, 0.4);
-    color: #075985;
+    background-color: rgba(8, 145, 178, 0.1);
+    border: 1.5px solid rgba(8, 145, 178, 0.4);
+    color: #0e7490;
   }
 
   :global([data-theme="light"]) .edition-cta-button:hover {
-    background-color: rgba(14, 165, 233, 0.15);
-    border-color: #075985;
-    color: #075985;
+    background-color: rgba(8, 145, 178, 0.15);
+    border-color: #0891b2;
+    color: #0e7490;
   }
 
 

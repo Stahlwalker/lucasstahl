@@ -79,7 +79,7 @@ All blog posts, newsletter editions, and the handbook are available as raw markd
 - Node.js, MongoDB, MySQL, GraphQL, Contentful, APIs, Cloud Deployment, Edge Functions
 
 ### Tools
-- Cursor, Claude Code, Figma, Webflow, Builder.io, Notion, GitHub, Vercel, PostHog, Supabase, Ahrefs, SurferSEO, ChatGPT, Gemini, FullStory, and more
+- Claude Code, Orca, Meta Muse, Figma, Webflow, Builder.io, Notion, GitHub, Vercel, PostHog, Supabase, Ahrefs, FullStory, and more
 
 ### Marketing
 - Product Marketing, Digital & Web Marketing, Content Strategy, Analytics, SEO, Paid Media, Social, Email, Community, Events, Project Management

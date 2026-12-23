@@ -616,14 +616,14 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     }
 
     .breadcrumb-link {
-      color: var(--accent-blue, #60a5fa);
+      color: var(--accent-blue, var(--bracket-color));
       text-decoration: none;
       font-weight: 500;
       transition: color 0.2s;
     }
 
     .breadcrumb-link:hover {
-      color: var(--accent-purple, #818cf8);
+      color: var(--accent-purple, var(--bracket-color));
       text-decoration: underline;
     }
 
@@ -660,9 +660,9 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
       right: 0;
       bottom: 0;
       background: linear-gradient(135deg,
-        rgba(96, 165, 250, 0.1) 0%,
-        rgba(129, 140, 248, 0.1) 50%,
-        rgba(168, 85, 247, 0.1) 100%);
+        rgba(34, 211, 238, 0.1) 0%,
+        rgba(34, 211, 238, 0.1) 50%,
+        rgba(236, 72, 153, 0.1) 100%);
       animation: gradientShift 15s ease infinite;
       z-index: 0;
     }
@@ -670,15 +670,15 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     @keyframes gradientShift {
       0%, 100% {
         background: linear-gradient(135deg,
-          rgba(96, 165, 250, 0.1) 0%,
-          rgba(129, 140, 248, 0.1) 50%,
-          rgba(168, 85, 247, 0.1) 100%);
+          rgba(34, 211, 238, 0.1) 0%,
+          rgba(34, 211, 238, 0.1) 50%,
+          rgba(236, 72, 153, 0.1) 100%);
       }
       50% {
         background: linear-gradient(135deg,
-          rgba(168, 85, 247, 0.1) 0%,
-          rgba(129, 140, 248, 0.1) 50%,
-          rgba(96, 165, 250, 0.1) 100%);
+          rgba(236, 72, 153, 0.1) 0%,
+          rgba(34, 211, 238, 0.1) 50%,
+          rgba(34, 211, 238, 0.1) 100%);
       }
     }
 
@@ -693,7 +693,7 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     .shape-1 {
       width: 300px;
       height: 300px;
-      background: var(--accent-blue, #60a5fa);
+      background: var(--accent-blue, var(--accent-teal));
       top: -100px;
       left: -100px;
       animation-delay: 0s;
@@ -702,7 +702,7 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     .shape-2 {
       width: 250px;
       height: 250px;
-      background: var(--accent-purple, #818cf8);
+      background: var(--accent-purple, var(--accent-teal));
       top: 50%;
       right: -80px;
       animation-delay: -7s;
@@ -711,7 +711,7 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     .shape-3 {
       width: 200px;
       height: 200px;
-      background: rgba(168, 85, 247, 0.8);
+      background: rgba(236, 72, 153, 0.8);
       bottom: -50px;
       left: 50%;
       animation-delay: -14s;
@@ -735,7 +735,7 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     }
 
     .code-bracket {
-      color: var(--accent-blue, #60a5fa);
+      color: var(--bracket-color);
       font-weight: 400;
       opacity: 0.7;
       font-size: 0.9em;
@@ -786,7 +786,7 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     .reading-time i,
     .reading-time :global(.icon-svg) {
       font-size: 0.85rem;
-      color: var(--accent-blue, #60a5fa);
+      color: var(--accent-blue, var(--bracket-color));
     }
 
     .reading-time :global(.icon-svg svg) {
@@ -833,12 +833,12 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     }
 
     .blog-post-content :global(a) {
-      color: var(--accent-blue, #60a5fa);
+      color: var(--accent-blue, var(--bracket-color));
       text-decoration: underline;
     }
 
     .blog-post-content :global(a:hover) {
-      color: var(--accent-purple, #818cf8);
+      color: var(--accent-purple, var(--bracket-color));
     }
 
     /* Inline code (not in pre blocks) */
@@ -969,8 +969,8 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     }
 
     .blog-post-content :global(li > input[type="checkbox"]:checked) {
-      background-color: var(--accent-blue, #60a5fa);
-      border-color: var(--accent-blue, #60a5fa);
+      background-color: var(--accent-blue, var(--accent-teal));
+      border-color: var(--accent-blue, var(--accent-teal));
     }
 
     .blog-post-content :global(li > input[type="checkbox"]:checked::after) {
@@ -991,8 +991,8 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     }
 
     :global([data-theme="light"]) .blog-post-content :global(li > input[type="checkbox"]:checked) {
-      background-color: var(--accent-primary, #2563eb);
-      border-color: var(--accent-primary, #2563eb);
+      background-color: var(--accent-primary, #0891b2);
+      border-color: var(--accent-primary, #0891b2);
     }
 
     :global([data-theme="light"]) .blog-post-content :global(li > input[type="checkbox"]:checked::after) {
@@ -1000,7 +1000,7 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     }
 
     .blog-post-content :global(blockquote) {
-      border-left: 4px solid var(--accent-blue, #60a5fa);
+      border-left: 4px solid var(--accent-blue, var(--accent-teal));
       padding-left: 1.5rem;
       margin: 1.5rem 0;
       font-style: italic;
@@ -1189,7 +1189,7 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
 
     .suggested-post:hover {
       background: rgba(255, 255, 255, 0.05);
-      border-color: var(--accent-blue, #60a5fa);
+      border-color: var(--accent-blue, var(--accent-teal));
       transform: translateX(4px);
     }
 
@@ -1208,12 +1208,12 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
 
     .suggested-post-date {
       font-size: 0.85rem;
-      color: var(--accent-blue, #60a5fa);
+      color: var(--accent-blue, var(--bracket-color));
     }
 
     .suggested-post-arrow {
       font-size: 1.5rem;
-      color: var(--accent-blue, #60a5fa);
+      color: var(--accent-blue, var(--bracket-color));
       transition: transform 0.3s ease;
     }
 
@@ -1278,11 +1278,11 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     }
 
     :global([data-theme="light"]) .breadcrumb-link {
-      color: var(--accent-primary, #2563eb);
+      color: var(--accent-primary, #0e7490);
     }
 
     :global([data-theme="light"]) .breadcrumb-link:hover {
-      color: #1d4ed8;
+      color: #0e7490;
     }
 
     :global([data-theme="light"]) .breadcrumb-separator {
@@ -1304,7 +1304,7 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     }
 
     :global([data-theme="light"]) .suggested-post:hover {
-      background: rgba(37, 99, 235, 0.05);
+      background: rgba(8, 145, 178, 0.05);
       border-color: var(--accent-primary);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
@@ -1323,9 +1323,9 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     }
 
     :global([data-theme="light"]) .blog-post-tags .tag {
-      background-color: rgba(14, 165, 233, 0.15);
-      border: 1.5px solid rgba(14, 165, 233, 0.5);
-      color: #0284c7;
+      background-color: rgba(8, 145, 178, 0.15);
+      border: 1.5px solid rgba(8, 145, 178, 0.5);
+      color: #0e7490;
       text-shadow: none;
     }
 
@@ -1347,8 +1347,8 @@ const hideAnnouncement = post.slug === 'stop-upgrading-your-model-fix-your-harne
     }
 
     :global([data-theme="light"]) .blog-post-content :global(blockquote) {
-      border-left: 4px solid var(--accent-primary, #2563eb);
-      background: rgba(37, 99, 235, 0.08);
+      border-left: 4px solid var(--accent-primary, #0891b2);
+      background: rgba(8, 145, 178, 0.08);
       padding: 1rem 1.5rem;
       border-radius: 8px;
       color: var(--text-primary, #18181b);

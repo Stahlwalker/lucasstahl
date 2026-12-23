@@ -5,7 +5,7 @@
     max-width: 1400px;
     margin: 4rem auto 0;
     padding: 3rem 2rem;
-    border-top: 2px solid rgba(96, 165, 250, 0.3);
+    border-top: 2px solid rgba(34, 211, 238, 0.3);
     background: var(--bg-secondary);
     border-radius: 12px;
     position: relative;
@@ -20,8 +20,8 @@
     height: 2px;
     background: linear-gradient(90deg,
         transparent,
-        var(--accent-primary) 20%,
-        var(--accent-secondary) 80%,
+        var(--accent-teal) 20%,
+        #06b6d4 80%,
         transparent
     );
 }
@@ -35,8 +35,8 @@
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.5px;
-    color: var(--accent-primary);
-    text-shadow: 0 0 10px rgba(96, 165, 250, 0.3);
+    color: var(--bracket-color);
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
 }
 
 .early-projects-section .section-description {
@@ -59,7 +59,7 @@
     gap: 1.5rem;
     align-items: center;
     padding: 1.5rem 1rem;
-    border-bottom: 1px solid rgba(96, 165, 250, 0.15);
+    border-bottom: 1px solid rgba(34, 211, 238, 0.15);
     text-decoration: none;
     color: var(--text-primary);
     transition: all 0.3s ease;
@@ -75,7 +75,7 @@
     top: 0;
     bottom: 0;
     width: 3px;
-    background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+    background: linear-gradient(180deg, var(--accent-teal), #06b6d4);
     opacity: 0;
     transition: opacity 0.3s ease;
     border-radius: 8px 0 0 8px;
@@ -83,8 +83,8 @@
 
 @media (hover: hover) and (pointer: fine) {
     .project-row:hover {
-        background: linear-gradient(135deg, rgba(96, 165, 250, 0.05), rgba(129, 140, 248, 0.03));
-        border-color: rgba(96, 165, 250, 0.3);
+        background: linear-gradient(135deg, rgba(34, 211, 238, 0.05), rgba(34, 211, 238, 0.03));
+        border-color: rgba(34, 211, 238, 0.3);
         transform: translateX(4px);
     }
 }
@@ -108,11 +108,11 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--accent-primary);
+    background: var(--accent-teal);
     opacity: 0;
     transition: opacity 0.3s ease;
     border-radius: 2px;
-    box-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
 }
 
 .project-row:hover .project-square::after {
@@ -126,7 +126,7 @@
 .project-name {
     font-size: 1.125rem;
     font-weight: 400;
-    color: var(--accent-primary);
+    color: var(--bracket-color);
     margin: 0 0 0.25rem 0;
     transition: all 0.3s ease;
     font-family: 'Fira Code', monospace;
@@ -145,11 +145,11 @@
 
 .project-row:hover .project-name::before {
     opacity: 1;
-    color: var(--accent-primary);
+    color: var(--bracket-color);
 }
 
 .project-row:hover .project-name {
-    color: var(--accent-primary);
+    color: var(--bracket-color);
 }
 
 .project-desc {
@@ -174,7 +174,7 @@
 @media (hover: hover) and (pointer: fine) {
     .project-row:hover .project-arrow {
         opacity: 1;
-        color: var(--accent-primary);
+        color: var(--bracket-color);
         transform: translateX(4px);
     }
 }
@@ -182,22 +182,22 @@
 
 /* Light mode styles for early projects */
 [data-theme="light"] .early-projects-section {
-    border-top-color: rgba(37, 99, 235, 0.5);
+    border-top-color: rgba(8, 145, 178, 0.5);
     background: var(--bg-secondary);
 }
 
 [data-theme="light"] .early-projects-section .section-label {
-    color: var(--accent-primary);
+    color: var(--bracket-color);
     text-shadow: none;
 }
 
 [data-theme="light"] .project-row {
-    border-bottom-color: rgba(37, 99, 235, 0.2);
+    border-bottom-color: rgba(8, 145, 178, 0.2);
 }
 
 [data-theme="light"] .project-row:hover {
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.04), rgba(99, 102, 241, 0.02));
-    border-color: rgba(37, 99, 235, 0.3);
+    background: linear-gradient(135deg, rgba(8, 145, 178, 0.04), rgba(8, 145, 178, 0.02));
+    border-color: rgba(8, 145, 178, 0.3);
 }
 
 [data-theme="light"] .project-square {
@@ -205,7 +205,7 @@
 }
 
 [data-theme="light"] .project-square::after {
-    background: var(--accent-primary);
+    background: var(--accent-teal);
 }
 
 [data-theme="light"] .project-name {
@@ -213,7 +213,7 @@
 }
 
 [data-theme="light"] .project-row:hover .project-name {
-    color: var(--accent-primary);
+    color: var(--bracket-color);
 }
 
 /* GitHub Contributions Section */
@@ -221,8 +221,8 @@
     max-width: 1400px;
     margin: 4rem auto 0;
     padding: 3rem 2rem;
-    border-top: 2px solid rgba(96, 165, 250, 0.3);
-    background: linear-gradient(135deg, rgba(96, 165, 250, 0.02), rgba(129, 140, 248, 0.02));
+    border-top: 2px solid rgba(34, 211, 238, 0.3);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.02), rgba(34, 211, 238, 0.02));
     border-radius: 12px;
     position: relative;
     text-align: center;
@@ -237,8 +237,8 @@
     height: 2px;
     background: linear-gradient(90deg,
         transparent,
-        var(--accent-primary) 20%,
-        var(--accent-secondary) 80%,
+        var(--accent-teal) 20%,
+        #06b6d4 80%,
         transparent
     );
 }
@@ -252,8 +252,8 @@
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.5px;
-    color: var(--accent-primary);
-    text-shadow: 0 0 10px rgba(96, 165, 250, 0.3);
+    color: var(--bracket-color);
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
 }
 
 .github-contributions-section .section-description {
@@ -269,7 +269,7 @@
     padding: 2rem;
     background: var(--bg-secondary);
     border-radius: 12px;
-    border: 1px solid rgba(96, 165, 250, 0.2);
+    border: 1px solid rgba(34, 211, 238, 0.2);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -279,8 +279,8 @@
 
 @media (hover: hover) and (pointer: fine) {
     .contributions-chart:hover {
-        border-color: rgba(96, 165, 250, 0.4);
-        box-shadow: 0 8px 24px rgba(96, 165, 250, 0.1);
+        border-color: rgba(34, 211, 238, 0.4);
+        box-shadow: 0 8px 24px rgba(34, 211, 238, 0.1);
     }
 }
 
@@ -305,10 +305,10 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    background: linear-gradient(135deg, rgba(96, 165, 250, 0.1), rgba(129, 140, 248, 0.05));
-    border: 1px solid rgba(96, 165, 250, 0.3);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(34, 211, 238, 0.05));
+    border: 1px solid rgba(34, 211, 238, 0.3);
     border-radius: 8px;
-    color: var(--accent-primary);
+    color: var(--bracket-color);
     text-decoration: none;
     font-family: 'Fira Code', monospace;
     font-weight: 600;
@@ -318,10 +318,10 @@
 
 @media (hover: hover) and (pointer: fine) {
     .github-profile-link:hover {
-        background: linear-gradient(135deg, rgba(96, 165, 250, 0.15), rgba(129, 140, 248, 0.1));
-        border-color: var(--accent-primary);
+        background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(34, 211, 238, 0.1));
+        border-color: var(--accent-teal);
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(96, 165, 250, 0.2);
+        box-shadow: 0 4px 12px rgba(34, 211, 238, 0.2);
     }
 }
 
@@ -332,22 +332,22 @@
 
 /* Light mode for GitHub contributions */
 [data-theme="light"] .github-contributions-section {
-    border-top-color: rgba(37, 99, 235, 0.5);
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.02), rgba(99, 102, 241, 0.02));
+    border-top-color: rgba(8, 145, 178, 0.5);
+    background: linear-gradient(135deg, rgba(8, 145, 178, 0.02), rgba(8, 145, 178, 0.02));
 }
 
 [data-theme="light"] .github-contributions-section .section-label {
-    color: var(--accent-primary);
+    color: var(--bracket-color);
     text-shadow: none;
 }
 
 [data-theme="light"] .contributions-chart {
     background: #ffffff;
-    border-color: rgba(37, 99, 235, 0.2);
+    border-color: rgba(8, 145, 178, 0.2);
 }
 
 [data-theme="light"] .contributions-chart:hover {
-    border-color: rgba(37, 99, 235, 0.4);
+    border-color: rgba(8, 145, 178, 0.4);
 }
 
 [data-theme="light"] .contributions-chart .contributions-dark {
@@ -359,13 +359,13 @@
 }
 
 [data-theme="light"] .github-profile-link {
-    background: rgba(37, 99, 235, 0.06);
-    border-color: rgba(37, 99, 235, 0.3);
+    background: rgba(8, 145, 178, 0.06);
+    border-color: rgba(8, 145, 178, 0.3);
 }
 
 [data-theme="light"] .github-profile-link:hover {
-    background: rgba(37, 99, 235, 0.1);
-    border-color: var(--accent-primary);
+    background: rgba(8, 145, 178, 0.1);
+    border-color: var(--accent-teal);
 }
 
 /* Design System CTA */
@@ -373,8 +373,8 @@
     max-width: 1400px;
     margin: 4rem auto 0;
     padding: 3rem 2rem;
-    border-top: 2px solid rgba(96, 165, 250, 0.3);
-    background: linear-gradient(135deg, rgba(96, 165, 250, 0.02), rgba(129, 140, 248, 0.02));
+    border-top: 2px solid rgba(34, 211, 238, 0.3);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.02), rgba(34, 211, 238, 0.02));
     border-radius: 12px;
     position: relative;
     text-align: center;
@@ -389,8 +389,8 @@
     height: 2px;
     background: linear-gradient(90deg,
         transparent,
-        var(--accent-primary) 20%,
-        var(--accent-secondary) 80%,
+        var(--accent-teal) 20%,
+        #06b6d4 80%,
         transparent
     );
 }
@@ -400,8 +400,8 @@
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.5px;
-    color: var(--accent-primary);
-    text-shadow: 0 0 10px rgba(96, 165, 250, 0.3);
+    color: var(--bracket-color);
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
     margin-bottom: 0.5rem;
 }
 
@@ -418,7 +418,7 @@
     padding: 1.5rem;
     background: var(--bg-secondary);
     border-radius: 12px;
-    border: 1px solid rgba(96, 165, 250, 0.2);
+    border: 1px solid rgba(34, 211, 238, 0.2);
     display: flex;
     justify-content: center;
     gap: 1rem;
@@ -428,8 +428,8 @@
 
 @media (hover: hover) and (pointer: fine) {
     .design-system-palette:hover {
-        border-color: rgba(96, 165, 250, 0.4);
-        box-shadow: 0 8px 24px rgba(96, 165, 250, 0.1);
+        border-color: rgba(34, 211, 238, 0.4);
+        box-shadow: 0 8px 24px rgba(34, 211, 238, 0.1);
     }
 }
 
@@ -483,10 +483,10 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    background: linear-gradient(135deg, rgba(96, 165, 250, 0.1), rgba(129, 140, 248, 0.05));
-    border: 1px solid rgba(96, 165, 250, 0.3);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(34, 211, 238, 0.05));
+    border: 1px solid rgba(34, 211, 238, 0.3);
     border-radius: 8px;
-    color: var(--accent-primary);
+    color: var(--bracket-color);
     text-decoration: none;
     font-family: 'Fira Code', monospace;
     font-weight: 600;
@@ -496,10 +496,10 @@
 
 @media (hover: hover) and (pointer: fine) {
     .design-system-link:hover {
-        background: linear-gradient(135deg, rgba(96, 165, 250, 0.15), rgba(129, 140, 248, 0.1));
-        border-color: var(--accent-primary);
+        background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(34, 211, 238, 0.1));
+        border-color: var(--accent-teal);
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(96, 165, 250, 0.2);
+        box-shadow: 0 4px 12px rgba(34, 211, 238, 0.2);
     }
 }
 
@@ -510,22 +510,22 @@
 
 /* Light mode for design system CTA */
 [data-theme="light"] .design-system-cta {
-    border-top-color: rgba(37, 99, 235, 0.5);
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.02), rgba(99, 102, 241, 0.02));
+    border-top-color: rgba(8, 145, 178, 0.5);
+    background: linear-gradient(135deg, rgba(8, 145, 178, 0.02), rgba(8, 145, 178, 0.02));
 }
 
 [data-theme="light"] .design-system-label {
-    color: var(--accent-primary);
+    color: var(--bracket-color);
     text-shadow: none;
 }
 
 [data-theme="light"] .design-system-palette {
     background: #ffffff;
-    border-color: rgba(37, 99, 235, 0.2);
+    border-color: rgba(8, 145, 178, 0.2);
 }
 
 [data-theme="light"] .design-system-palette:hover {
-    border-color: rgba(37, 99, 235, 0.4);
+    border-color: rgba(8, 145, 178, 0.4);
 }
 
 [data-theme="light"] .color-swatch {
@@ -540,13 +540,13 @@
 
 
 [data-theme="light"] .design-system-link {
-    background: rgba(37, 99, 235, 0.06);
-    border-color: rgba(37, 99, 235, 0.3);
+    background: rgba(8, 145, 178, 0.06);
+    border-color: rgba(8, 145, 178, 0.3);
 }
 
 [data-theme="light"] .design-system-link:hover {
-    background: rgba(37, 99, 235, 0.1);
-    border-color: var(--accent-primary);
+    background: rgba(8, 145, 178, 0.1);
+    border-color: var(--accent-teal);
 }
 
 /* Responsive adjustments */
@@ -1081,7 +1081,7 @@
 }
 
 .build-card-link:focus-visible .build-card-content {
-    outline: 2px solid var(--accent-primary);
+    outline: 2px solid var(--accent-teal);
     outline-offset: 2px;
 }
 
@@ -1109,7 +1109,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    background: linear-gradient(90deg, var(--accent-teal), #06b6d4);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.4s ease;
@@ -1125,7 +1125,7 @@
 @media (hover: hover) and (pointer: fine) {
     .build-card:hover .build-card-content {
         transform: translateY(-4px);
-        box-shadow: 0 12px 40px rgba(96, 165, 250, 0.15), 0 4px 12px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 12px 40px rgba(34, 211, 238, 0.15), 0 4px 12px rgba(0, 0, 0, 0.3);
         background: var(--bg-tertiary);
     }
 }
@@ -1136,8 +1136,8 @@
     width: 64px;
     height: 64px;
     border-radius: 12px;
-    background: linear-gradient(135deg, rgba(96, 165, 250, 0.1), rgba(129, 140, 248, 0.1));
-    border: 1px solid rgba(96, 165, 250, 0.2);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(34, 211, 238, 0.1));
+    border: 1px solid rgba(34, 211, 238, 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1147,14 +1147,14 @@
 
 .build-icon i {
     font-size: 2rem;
-    color: var(--accent-primary);
+    color: var(--bracket-color);
     transition: transform 0.3s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
     .build-card:hover .build-icon {
-        background: linear-gradient(135deg, rgba(96, 165, 250, 0.2), rgba(129, 140, 248, 0.2));
-        border-color: var(--accent-primary);
+        background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(34, 211, 238, 0.2));
+        border-color: var(--accent-teal);
         transform: scale(1.05);
     }
 }
@@ -1227,7 +1227,7 @@
 }
 
 .build-card:hover .build-title {
-    color: var(--accent-primary);
+    color: var(--bracket-color);
 }
 
 /* Build Description */
@@ -1255,7 +1255,7 @@
 .build-link-text {
     font-family: 'Fira Code', monospace;
     font-size: 0.85rem;
-    color: var(--accent-primary);
+    color: var(--bracket-color);
     font-weight: 600;
     display: inline-flex;
     align-items: center;
@@ -1423,7 +1423,7 @@
 @media (hover: hover) and (pointer: fine) {
     [data-theme="light"] .build-card:hover .build-card-content {
         border: 2px solid rgba(0, 0, 0, 0.08);
-        border-top: 3px solid var(--accent-primary);
+        border-top: 3px solid var(--accent-teal);
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     }
 }
@@ -1437,9 +1437,9 @@
 }
 
 [data-theme="light"] .tag:hover {
-    background: rgba(37, 99, 235, 0.08);
-    border-color: var(--accent-primary);
-    color: var(--accent-primary);
+    background: rgba(8, 145, 178, 0.08);
+    border-color: var(--accent-teal);
+    color: var(--bracket-color);
 }
 
 [data-theme="light"] .tech-tag {
@@ -1449,9 +1449,9 @@
 }
 
 [data-theme="light"] .tech-tag:hover {
-    background: rgba(37, 99, 235, 0.08);
-    border-color: var(--accent-primary);
-    color: var(--accent-primary);
+    background: rgba(8, 145, 178, 0.08);
+    border-color: var(--accent-teal);
+    color: var(--bracket-color);
 }
 
 /* Dual Links Layout */
@@ -1466,4 +1466,20 @@
 .build-link-wrapper.dual-links .build-link-text {
     display: inline-flex;
     white-space: nowrap;
+}
+
+
+/* Featured (pink) card: keep CTA, title hover and top bar pink */
+.featured-project .build-link-text,
+.featured-project:hover .build-title {
+    color: #f472b6;
+}
+
+.featured-project .build-card-content::before {
+    background: linear-gradient(90deg, #ec4899, #f472b6);
+}
+
+[data-theme="light"] .featured-project .build-link-text,
+[data-theme="light"] .featured-project:hover .build-title {
+    color: #be185d;
 }

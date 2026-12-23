@@ -35,7 +35,7 @@
 	top: -200px;
 	left: 50%;
 	transform: translateX(-50%);
-	background: radial-gradient(ellipse, rgba(139, 92, 246, 0.08) 0%, rgba(59, 130, 246, 0.04) 50%, transparent 70%);
+	background: radial-gradient(ellipse, rgba(34, 211, 238, 0.08) 0%, rgba(34, 211, 238, 0.04) 50%, transparent 70%);
 }
 
 .bg-glow--mid {
@@ -112,8 +112,8 @@
 }
 
 .guide-toc-link.is-active {
-	color: #60a5fa;
-	border-left-color: #60a5fa;
+	color: var(--bracket-color);
+	border-left-color: var(--accent-teal);
 }
 
 .guide-content {
@@ -211,7 +211,7 @@
 }
 
 .hero-title-accent {
-	background: linear-gradient(135deg, #c084fc 0%, #60a5fa 40%, #06b6d4 100%);
+	background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 50%, #06b6d4 100%);
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
 	background-clip: text;
@@ -230,9 +230,9 @@
 	font-family: 'Fira Code', monospace;
 	font-size: 0.75rem;
 	font-weight: 500;
-	color: #60a5fa;
-	border: 1px solid rgba(96, 165, 250, 0.3);
-	background: rgba(96, 165, 250, 0.08);
+	color: #22d3ee;
+	border: 1px solid rgba(34, 211, 238, 0.3);
+	background: rgba(34, 211, 238, 0.08);
 	border-radius: 100px;
 	padding: 0.35rem 1rem;
 	letter-spacing: 0.04em;
@@ -260,8 +260,8 @@
 	width: 6px;
 	height: 6px;
 	border-radius: 50%;
-	background: #60a5fa;
-	box-shadow: 0 0 8px rgba(96, 165, 250, 0.5);
+	background: var(--accent-teal);
+	box-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
 }
 
 /* --- Quick Reference Table --- */
@@ -544,7 +544,7 @@
 	padding: 1rem 1.25rem;
 	background: var(--guide-bg);
 	border-radius: 10px;
-	border-left: 3px solid #818cf8;
+	border-left: 3px solid var(--accent-teal);
 }
 
 .media-note strong {
@@ -677,7 +677,7 @@
 /* Arcs — upward-facing semicircles anchored at bottom center */
 .radar-arc {
 	position: absolute;
-	border: 1px dotted rgba(96, 165, 250, 0.3);
+	border: 1px dotted rgba(34, 211, 238, 0.3);
 	border-radius: 50%;
 	left: 50%;
 	bottom: 0;
@@ -708,8 +708,8 @@
 	width: 10px;
 	height: 10px;
 	border-radius: 50%;
-	border: 1.5px solid rgba(96, 165, 250, 0.5);
-	background: rgba(96, 165, 250, 0.1);
+	border: 1.5px solid rgba(34, 211, 238, 0.5);
+	background: rgba(34, 211, 238, 0.1);
 	bottom: -5px;
 	left: 50%;
 	transform: translateX(-50%);
@@ -727,8 +727,8 @@
 	background: conic-gradient(
 		from 240deg,
 		transparent 0deg,
-		rgba(96, 165, 250, 0.12) 20deg,
-		rgba(96, 165, 250, 0.06) 40deg,
+		rgba(34, 211, 238, 0.12) 20deg,
+		rgba(34, 211, 238, 0.06) 40deg,
 		transparent 60deg
 	);
 	transform-origin: center;
@@ -745,8 +745,8 @@
 }
 
 .radar-blip--1 {
-	background: #c084fc;
-	box-shadow: 0 0 6px rgba(192, 132, 252, 0.6);
+	background: #22d3ee;
+	box-shadow: 0 0 6px rgba(34, 211, 238, 0.6);
 	top: 28%;
 	left: 38%;
 	animation-delay: 0s;
@@ -769,8 +769,8 @@
 }
 
 .radar-blip--4 {
-	background: #60a5fa;
-	box-shadow: 0 0 6px rgba(96, 165, 250, 0.6);
+	background: var(--accent-teal);
+	box-shadow: 0 0 6px rgba(34, 211, 238, 0.6);
 	top: 8%;
 	left: 30%;
 	animation-delay: 0.5s;
@@ -801,20 +801,20 @@
 }
 
 [data-theme="light"] .radar-arc {
-	border-color: rgba(37, 99, 235, 0.25);
+	border-color: rgba(8, 145, 178, 0.25);
 }
 
 [data-theme="light"] .radar-base {
-	border-color: rgba(37, 99, 235, 0.4);
-	background: rgba(37, 99, 235, 0.08);
+	border-color: rgba(8, 145, 178, 0.4);
+	background: rgba(8, 145, 178, 0.08);
 }
 
 [data-theme="light"] .radar-beam {
 	background: conic-gradient(
 		from 240deg,
 		transparent 0deg,
-		rgba(37, 99, 235, 0.1) 20deg,
-		rgba(37, 99, 235, 0.05) 40deg,
+		rgba(8, 145, 178, 0.1) 20deg,
+		rgba(8, 145, 178, 0.05) 40deg,
 		transparent 60deg
 	);
 }
@@ -847,7 +847,7 @@
 
 
 [data-theme="light"] .bg-glow--hero {
-	background: radial-gradient(ellipse, rgba(139, 92, 246, 0.04) 0%, rgba(59, 130, 246, 0.02) 50%, transparent 70%);
+	background: radial-gradient(ellipse, rgba(34, 211, 238, 0.04) 0%, rgba(34, 211, 238, 0.02) 50%, transparent 70%);
 }
 
 [data-theme="light"] .bg-glow--mid {
@@ -855,9 +855,9 @@
 }
 
 [data-theme="light"] .hero-badge {
-	color: #2563eb;
-	border-color: rgba(37, 99, 235, 0.3);
-	background: rgba(37, 99, 235, 0.08);
+	color: #0e7490;
+	border-color: rgba(8, 145, 178, 0.35);
+	background: rgba(8, 145, 178, 0.08);
 }
 
 [data-theme="light"] .hero-title {
@@ -865,7 +865,7 @@
 }
 
 [data-theme="light"] .hero-title-accent {
-	background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 40%, #0891b2 100%);
+	background: linear-gradient(135deg, #0e7490 0%, #0891b2 50%, #06b6d4 100%);
 	-webkit-background-clip: text;
 	background-clip: text;
 }
