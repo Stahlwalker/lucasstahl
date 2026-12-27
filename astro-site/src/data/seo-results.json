@@ -1,20 +1,20 @@
 {
-  "lastUpdated": "2026-12-20T15:06:16.101Z",
+  "lastUpdated": "2026-12-27T15:55:20.792Z",
   "results": {
     "mobile": {
       "home": {
-        "performance": 97,
+        "performance": 96,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "lcp": 2326.0053392216014,
-        "cls": 0.001180805283786711,
+        "lcp": 2701.002213216745,
+        "cls": 0.0011814014538319639,
         "tbt": 0,
         "agenticBrowsingPassed": 3,
         "agenticBrowsingTotal": 3
       },
       "about": {
-        "performance": 79,
+        "performance": 88,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -30,7 +30,7 @@
         "agenticBrowsingTotal": 3
       },
       "builds": {
-        "performance": 98,
+        "performance": 100,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -38,7 +38,7 @@
         "agenticBrowsingTotal": 3
       },
       "gems": {
-        "performance": 81,
+        "performance": 78,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -52,9 +52,9 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "lcp": 309.00197825768146,
-        "cls": 0.0004424623267055316,
-        "tbt": 75.5,
+        "lcp": 316.00148300970216,
+        "cls": 0.002137031721419824,
+        "tbt": 0,
         "agenticBrowsingPassed": 3,
         "agenticBrowsingTotal": 3
       },
@@ -67,7 +67,7 @@
         "agenticBrowsingTotal": 3
       },
       "blog": {
-        "performance": 100,
+        "performance": 94,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
@@ -75,7 +75,7 @@
         "agenticBrowsingTotal": 3
       },
       "builds": {
-        "performance": 100,
+        "performance": 95,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
