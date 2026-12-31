@@ -221,7 +221,7 @@ function getStrokeDashoffset(score: number): number {
 				<aside class="filter-sidebar" id="filterSidebar">
 					<h3 class="filter-title">Filter by Type</h3>
 					<button class="filter-btn active" data-filter="all">
-						All Content
+						All
 					</button>
 					<button class="filter-btn" data-filter="article">
 						<Icon name="file-lines" />
@@ -1498,6 +1498,267 @@ function getStrokeDashoffset(score: number): number {
 			vertical-align: -0.15em;
 		}
 
+		/* MOCK: highlights as a spiral notepad (existing colors only) */
+		.feed-container {
+			position: relative;
+			gap: 0;
+			padding: 0.5rem 1.5rem 0.5rem 3.75rem;
+			background: var(--bg-secondary);
+			border: 1px solid rgba(128, 128, 128, 0.28);
+			border-radius: 12px;
+		}
+
+		/* Spiral holes */
+		.feed-container::before {
+			content: "";
+			position: absolute;
+			top: 0.5rem;
+			bottom: 0.5rem;
+			left: 1.25rem;
+			width: 1.25rem;
+			pointer-events: none;
+			/* Punched hole: shaded inside, lit rim, and a soft shadow cast onto the paper */
+			background:
+				radial-gradient(circle at 50% 50%, var(--bg-primary) 0 2px, rgba(0, 0, 0, 0.5) 5px, rgba(170, 170, 170, 0.6) 5.2px 6.6px, transparent 6.8px) 0 0 / 1.25rem 2.5rem repeat-y,
+				radial-gradient(circle at calc(50% + 1px) calc(50% + 2.5px), rgba(0, 0, 0, 0.35) 0 6.5px, transparent 9px) 0 0 / 1.25rem 2.5rem repeat-y;
+		}
+
+		/* Spiral wire */
+		.feed-container::after {
+			content: "";
+			position: absolute;
+			top: 0.5rem;
+			bottom: 0.5rem;
+			left: 0.4rem;
+			width: 1.9rem;
+			pointer-events: none;
+			/* Metal wire: bright top edge, darker underside, and a soft shadow below */
+			background: repeating-linear-gradient(to bottom,
+				transparent 0 calc(1.25rem - 2.5px),
+				rgba(225, 225, 225, 0.9) calc(1.25rem - 2.5px) calc(1.25rem - 1.5px),
+				rgba(160, 160, 160, 0.85) calc(1.25rem - 1.5px) calc(1.25rem + 0.5px),
+				rgba(85, 85, 85, 0.85) calc(1.25rem + 0.5px) calc(1.25rem + 2.5px),
+				rgba(0, 0, 0, 0.25) calc(1.25rem + 2.5px) calc(1.25rem + 4.5px),
+				transparent calc(1.25rem + 4.5px) 2.5rem);
+		}
+
+		.feed-container .feed-item-link .feed-item {
+			background: transparent;
+			border: 0;
+			border-bottom: 1px solid rgba(128, 128, 128, 0.22);
+			border-radius: 0;
+			box-shadow: none;
+		}
+
+		.feed-container .feed-item-link:last-child .feed-item {
+			border-bottom: 0;
+		}
+
+		.feed-container .feed-item-link:hover .feed-item {
+			transform: none;
+			box-shadow: none;
+			background: rgba(128, 128, 128, 0.06);
+			border-color: rgba(128, 128, 128, 0.22);
+		}
+
+		.feed-container .feed-item-link:last-child:hover .feed-item {
+			border-bottom: 0;
+		}
+
+		.feed-container .feed-background {
+			display: none;
+		}
+
+		/* Depth: two sheets peeking out below the pad, then a soft drop shadow */
+		.feed-container {
+			--pad-drop: rgba(0, 0, 0, 0.45);
+			box-shadow:
+				inset 0 1px 0 rgba(255, 255, 255, 0.1),
+				0 0 0 1px rgba(160, 160, 160, 0.08),
+				0 8px 0 -4px var(--bg-secondary),
+				0 9px 0 -4px rgba(160, 160, 160, 0.5),
+				0 16px 0 -8px var(--bg-secondary),
+				0 17px 0 -8px rgba(160, 160, 160, 0.4),
+				0 36px 44px -12px var(--pad-drop),
+				0 2px 6px rgba(0, 0, 0, 0.25);
+		}
+
+		:global([data-theme="light"]) .feed-container {
+			--pad-drop: rgba(15, 23, 42, 0.2);
+		}
+
+		/* Perforation line next to the holes */
+		.feed-container {
+			background: linear-gradient(rgba(128, 128, 128, 0.45) 50%, transparent 50%) 3.1rem 0 / 1px 8px repeat-y, var(--bg-secondary);
+		}
+
+		/* Cards are links, so stop the browser from dragging them and let a drag select text */
+		.feed-container .feed-item-link,
+		.feed-container .feed-item-link * {
+			-webkit-user-drag: none;
+			user-select: text;
+		}
+
+		/* Selecting text with the cursor also looks like a highlighter */
+		:global(.feed-container *::selection) {
+			background: rgba(34, 211, 238, 0.35);
+			color: inherit;
+		}
+
+		/* Filter buttons become index tabs on the right edge of the pad */
+		.highlights-wrapper {
+			position: relative;
+		}
+
+		.highlights-wrapper .filter-sidebar {
+			display: flex;
+			position: absolute;
+			top: 2rem;
+			left: 100%;
+			flex-direction: column;
+			gap: 0.4rem;
+			padding: 0;
+			background: none;
+			border: 0;
+			z-index: 2;
+		}
+
+		.highlights-wrapper .filter-title {
+			display: none;
+		}
+
+		.highlights-wrapper .filter-btn {
+			writing-mode: vertical-rl;
+			width: auto;
+			text-align: center;
+			padding: 0.9rem 0.45rem;
+			margin-left: -1px;
+			font-size: 0.75rem;
+			letter-spacing: 0.5px;
+			background: var(--bg-secondary);
+			border: 1px solid rgba(128, 128, 128, 0.28);
+			border-left: 0;
+			border-radius: 0 8px 8px 0;
+		}
+
+		.highlights-wrapper .filter-btn :global(.icon-svg),
+		.highlights-wrapper .filter-btn i {
+			display: none;
+		}
+
+		/* The selected tab is pulled out a little further, like a divider */
+		.highlights-wrapper .filter-btn {
+			transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+		}
+
+		.highlights-wrapper .filter-btn:hover {
+			transform: translateX(0.15rem);
+		}
+
+		.highlights-wrapper .filter-btn.active {
+			transform: translateX(0.4rem);
+		}
+
+		/* Page turn when the filter changes */
+		@keyframes pageTurn {
+			from {
+				opacity: 0;
+				transform: translateY(10px);
+			}
+			to {
+				opacity: 1;
+				transform: none;
+			}
+		}
+
+		.feed-container .feed-item-link.page-turn {
+			animation: pageTurn 0.3s ease both;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.feed-container .feed-item-link.page-turn {
+				animation: none;
+			}
+
+			.highlights-wrapper .filter-btn {
+				transition: none;
+			}
+		}
+
+		/* Smaller screens: the tabs move to the top edge of the pad, like bookmarks */
+		@media (max-width: 1100px) {
+			/* Higher specificity than the base wrapper rule further down, so the tabs meet the pad */
+			.featured-content .highlights-wrapper {
+				gap: 0;
+			}
+
+			.highlights-wrapper .filter-sidebar {
+				position: static;
+				order: -1;
+				flex-direction: row;
+				align-items: flex-end;
+				gap: 0.35rem;
+				padding: 0 0 0 2.75rem;
+				margin-bottom: -1px;
+			}
+
+			.highlights-wrapper .filter-btn {
+				writing-mode: horizontal-tb;
+				margin-left: 0;
+				padding: 0.45rem 0.7rem;
+				font-size: 0.7rem;
+				border: 1px solid rgba(128, 128, 128, 0.28);
+				border-bottom: 0;
+				border-radius: 8px 8px 0 0;
+				transform: none;
+			}
+
+			.highlights-wrapper .filter-btn:hover,
+			.highlights-wrapper .filter-btn.active {
+				transform: none;
+			}
+
+			/* The selected bookmark sticks up higher than the rest */
+			.highlights-wrapper .filter-btn.active {
+				padding-top: 0.85rem;
+			}
+		}
+
+		/* Margin line, like a notepad */
+		.feed-container .feed-meta {
+			width: 120px;
+			padding-right: 1.25rem;
+			border-right: 1px solid rgba(128, 128, 128, 0.28);
+		}
+
+		@media (max-width: 640px) {
+			.feed-container {
+				padding-left: 2.75rem;
+				padding-right: 0.75rem;
+			}
+
+			.feed-container::before {
+				left: 0.7rem;
+			}
+
+			.feed-container::after {
+				left: 0;
+				width: 1.6rem;
+			}
+
+			/* Perforation sits beside the smaller spiral */
+			.feed-container {
+				background: linear-gradient(rgba(128, 128, 128, 0.45) 50%, transparent 50%) 2.3rem 0 / 1px 8px repeat-y, var(--bg-secondary);
+			}
+
+			/* Date and type sit side by side here, so no margin line through them */
+			.feed-container .feed-meta {
+				width: auto;
+				padding-right: 0;
+				border-right: 0;
+			}
+		}
+
 		/* Light mode variants with WCAG AA compliant colors */
 		:global([data-theme="light"]) .type-article {
 			background-color: rgba(8, 145, 178, 0.1);
@@ -2038,6 +2299,11 @@ function getStrokeDashoffset(score: number): number {
 
 					if (filter === 'all' || itemType === filter) {
 						item.classList.remove('hidden');
+						// Replay the page-turn animation, staggered down the list
+						item.classList.remove('page-turn');
+						void item.offsetWidth;
+						item.style.animationDelay = Math.min(visibleCount, 8) * 40 + 'ms';
+						item.classList.add('page-turn');
 						visibleCount++;
 					} else {
 						item.classList.add('hidden');
@@ -2069,11 +2335,22 @@ function getStrokeDashoffset(score: number): number {
 			});
 		}
 
+		// Let visitors highlight text with the mouse. Links can't be dragged, so a drag selects
+		// text instead, and a click that ends a text selection doesn't follow the link.
+		document.querySelectorAll('.feed-item-link').forEach(function(link) {
+			link.setAttribute('draggable', 'false');
+			link.addEventListener('click', function(e) {
+				const selection = window.getSelection();
+				if (selection && !selection.isCollapsed && selection.toString().trim() !== '') {
+					e.preventDefault();
+				}
+			});
+		});
+
 		// Also initialize filters if sidebar is already present (for testing/debugging)
 		setTimeout(function() {
 			const highlightsWrapper = document.getElementById('highlightsWrapper');
-			if (highlightsWrapper && highlightsWrapper.classList.contains('sidebar-layout')) {
-				console.log('Sidebar detected, initializing filters');
+			if (highlightsWrapper) {
 				initializeFilters();
 			}
 		}, 500);
