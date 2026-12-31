@@ -30,6 +30,8 @@
 
             // Expose PostHog globally for feature flags and custom event tracking
             window.posthog = posthog;
+            // Let page scripts that need PostHog (feature flags) know it is ready
+            window.dispatchEvent(new Event('posthog:ready'));
         });
     }
 

@@ -332,13 +332,24 @@ import Icon from './Icon.astro';
         // A/B Test: Gems vs Resources navbar text
         const gemsNavLink = document.getElementById('gemsNavLink');
 
-        if (gemsNavLink && window.posthog) {
-            // Get feature flag variant
-            const variant = window.posthog.getFeatureFlag('navbar-gems-test');
+        if (gemsNavLink) {
+            let variant;
 
-            // Update text based on variant
-            if (variant === 'test') {
-                gemsNavLink.textContent = 'Resources';
+            // PostHog loads after the page's load event, so wait for it, then for the flags.
+            // Reading the flag inside onFeatureFlags also sends the exposure event.
+            const startTest = function() {
+                window.posthog.onFeatureFlags(function() {
+                    variant = window.posthog.getFeatureFlag('navbar-gems-test');
+                    if (variant === 'test') {
+                        gemsNavLink.textContent = 'Resources';
+                    }
+                });
+            };
+
+            if (window.posthog) {
+                startTest();
+            } else {
+                window.addEventListener('posthog:ready', startTest, { once: true });
             }
 
             // Track clicks on the Gems/Resources nav link
