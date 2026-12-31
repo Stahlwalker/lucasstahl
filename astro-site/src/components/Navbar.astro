@@ -353,14 +353,19 @@ import Icon from './Icon.astro';
             }
 
             // Track clicks on the Gems/Resources nav link
-            gemsNavLink.addEventListener('click', function() {
+            const trackGemsClick = function() {
                 if (window.posthog) {
                     window.posthog.capture('navbar_gems_clicked', {
                         variant: variant || 'control',
                         link_text: gemsNavLink.textContent
                     });
                 }
-            });
+            };
+
+            gemsNavLink.addEventListener('click', trackGemsClick);
+            // On touch devices the nav handler navigates on touchend and cancels the click,
+            // so track the tap here too. Only one of the two fires per tap.
+            gemsNavLink.addEventListener('touchend', trackGemsClick);
         }
     });
 </script>
