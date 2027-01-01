@@ -1,6 +1,9 @@
 ---
 // FooterV2 — expanded sitemap footer with writing assistant toggle
 import Icon from './Icon.astro';
+
+// Year at build time. A small script in this file keeps it current in the browser.
+const year = new Date().getFullYear();
 ---
 
 <footer class="footer-v2">
@@ -95,7 +98,7 @@ import Icon from './Icon.astro';
 				<a href="/rss.xml" target="_blank" rel="noopener noreferrer" aria-label="RSS Feed"><Icon name="rss" /></a>
 			</div>
 			<p class="v2-copyright">
-				© 2027 Luke Stahl. Built with curiosity.
+				© <span data-current-year>{year}</span> Luke Stahl. Built with curiosity.
 				<a href="/retro/" class="v2-easter-egg" title="v1.0">v1.0</a>
 			</p>
 		</div>
@@ -818,5 +821,12 @@ import Icon from './Icon.astro';
 		document.addEventListener('keydown', (e) => {
 			if (e.key === 'Escape' && container && container.classList.contains('active')) closeAssistant();
 		});
+	});
+</script>
+
+<script is:inline>
+	// The site is built ahead of time, so refresh the copyright year in the browser too
+	document.querySelectorAll('[data-current-year]').forEach(function (el) {
+		el.textContent = new Date().getFullYear();
 	});
 </script>
