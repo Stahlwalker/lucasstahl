@@ -22,6 +22,7 @@ import cursorIconDark from '../assets/images/dark/Cursor-cube-icon.svg';
 import codexIconLight from '../assets/images/light/codex.svg';
 import codexIconDark from '../assets/images/dark/codex.svg';
 import geminiSparkle from '../assets/images/light/gemini-sparkle.png';
+import antigravityIcon from '../assets/images/light/google-antigravity.svg';
 
 const { results } = seoData;
 
@@ -35,6 +36,7 @@ const agentLogos = [
 	{ name: 'OpenAI', light: codexIconLight.src, dark: codexIconDark.src, cls: 'agent-logo agent-logo--openai' },
 	{ name: 'Grok Build', light: cursorIconLight.src, dark: cursorIconDark.src, cls: 'agent-logo' },
 	{ name: 'Gemini', light: geminiSparkle.src, dark: geminiSparkle.src, cls: 'agent-logo' },
+	{ name: 'Google Antigravity', light: antigravityIcon.src, dark: antigravityIcon.src, cls: 'agent-logo agent-logo--antigravity' },
 ];
 
 // Helper function to calculate stroke-dashoffset for progress rings
@@ -1320,6 +1322,11 @@ function getStrokeDashoffset(score: number): number {
 			height: 40px;
 		}
 
+		.agent-logo--antigravity {
+			width: 35px;
+			height: 35px;
+		}
+
 		.agent-logo-flip {
 			display: flex;
 			align-items: center;
@@ -1503,6 +1510,11 @@ function getStrokeDashoffset(score: number): number {
 			.agent-logo--openai {
 				width: 32px;
 				height: 32px;
+			}
+
+			.agent-logo--antigravity {
+				width: 28px;
+				height: 28px;
 			}
 
 			.ripple-ring-1 {
