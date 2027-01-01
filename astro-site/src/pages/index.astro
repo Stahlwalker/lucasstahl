@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import seoData from '../data/seo-results.json';
 import webflowLight from '../assets/images/light/Webflow_light.png';
 import webflowDark from '../assets/images/dark/Webflow_dark.png';
@@ -17,8 +17,25 @@ import claudeDuetMark from '../assets/images/light/claude-duet-mark.svg';
 import museIcon from '../assets/images/light/muse-icon.webp';
 import grokBotIconLight from '../assets/images/light/grok-bot.svg';
 import grokBotIconDark from '../assets/images/dark/grok-bot.svg';
+import cursorIconLight from '../assets/images/light/Cursor-cube-icon.svg';
+import cursorIconDark from '../assets/images/dark/Cursor-cube-icon.svg';
+import codexIconLight from '../assets/images/light/codex.svg';
+import codexIconDark from '../assets/images/dark/codex.svg';
+import geminiSparkle from '../assets/images/light/gemini-sparkle.png';
 
 const { results } = seoData;
+
+// Logos for the agent row. The first three show on load; the script flips circles through the rest.
+const museOptimized = await getImage({ src: museIcon, width: 92, height: 92, format: 'webp', quality: 85 });
+const agentLogos = [
+	{ name: 'Claude Duet', light: claudeDuetMark.src, dark: claudeDuetMark.src, cls: 'agent-logo agent-logo--app' },
+	{ name: 'Meta Muse', light: museOptimized.src, dark: museOptimized.src, cls: 'agent-logo agent-logo--muse' },
+	{ name: 'Grok Bot', light: grokBotIconLight.src, dark: grokBotIconDark.src, cls: 'agent-logo' },
+	{ name: 'Claude', light: '/assets/images/Claude_AI_symbol.svg', dark: '/assets/images/Claude_AI_symbol.svg', cls: 'agent-logo agent-logo--claude' },
+	{ name: 'OpenAI', light: codexIconLight.src, dark: codexIconDark.src, cls: 'agent-logo agent-logo--openai' },
+	{ name: 'Grok Build', light: cursorIconLight.src, dark: cursorIconDark.src, cls: 'agent-logo' },
+	{ name: 'Gemini', light: geminiSparkle.src, dark: geminiSparkle.src, cls: 'agent-logo' },
+];
 
 // Helper function to calculate stroke-dashoffset for progress rings
 // Circle circumference = 2 * π * r = 2 * π * 30 = 188.5
@@ -177,7 +194,10 @@ function getStrokeDashoffset(score: number): number {
 					<div class="ripple-ring ripple-ring-3"></div>
 					<div class="ripple-ring ripple-ring-4"></div>
 					<div class="agent-logo-circle">
-						<img src={claudeDuetMark.src} alt="Claude Duet" class="agent-logo agent-logo--app" />
+						<span class="agent-logo-flip">
+							<img src={agentLogos[0].light} alt={agentLogos[0].name} class={`${agentLogos[0].cls} logo-light`} />
+							<img src={agentLogos[0].dark} alt={agentLogos[0].name} class={`${agentLogos[0].cls} logo-dark`} />
+						</span>
 					</div>
 				</div>
 				<div class="agent-logo-wrapper agent-logo-wrapper--2">
@@ -186,7 +206,10 @@ function getStrokeDashoffset(score: number): number {
 					<div class="ripple-ring ripple-ring-3"></div>
 					<div class="ripple-ring ripple-ring-4"></div>
 					<div class="agent-logo-circle">
-						<Image src={museIcon} alt="Meta Muse" class="agent-logo agent-logo--muse" width={92} height={92} quality={85} />
+						<span class="agent-logo-flip">
+							<img src={agentLogos[1].light} alt={agentLogos[1].name} class={`${agentLogos[1].cls} logo-light`} />
+							<img src={agentLogos[1].dark} alt={agentLogos[1].name} class={`${agentLogos[1].cls} logo-dark`} />
+						</span>
 					</div>
 				</div>
 				<div class="agent-logo-wrapper agent-logo-wrapper--3">
@@ -195,10 +218,13 @@ function getStrokeDashoffset(score: number): number {
 					<div class="ripple-ring ripple-ring-3"></div>
 					<div class="ripple-ring ripple-ring-4"></div>
 					<div class="agent-logo-circle">
-						<img src={grokBotIconLight.src} alt="Grok Bot" class="agent-logo logo-light" />
-						<img src={grokBotIconDark.src} alt="Grok Bot" class="agent-logo logo-dark" />
+						<span class="agent-logo-flip">
+							<img src={agentLogos[2].light} alt={agentLogos[2].name} class={`${agentLogos[2].cls} logo-light`} />
+							<img src={agentLogos[2].dark} alt={agentLogos[2].name} class={`${agentLogos[2].cls} logo-dark`} />
+						</span>
 					</div>
 				</div>
+				<script type="application/json" id="agent-logos-data" is:inline set:html={JSON.stringify(agentLogos)} />
 			</div>
 		</div>
 	</section>
@@ -1283,6 +1309,23 @@ function getStrokeDashoffset(score: number): number {
 			height: 36px;
 		}
 
+		/* Claude's burst and the OpenAI blossom fill their boxes, so they are sized down to match the rest */
+		.agent-logo--claude {
+			width: 32px;
+			height: 32px;
+		}
+
+		.agent-logo--openai {
+			width: 40px;
+			height: 40px;
+		}
+
+		.agent-logo-flip {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
 		.agent-logo-circle .logo-dark { display: inline-block; }
 		.agent-logo-circle .logo-light { display: none; }
 		:global([data-theme="light"]) .agent-logo-circle .logo-dark { display: none; }
@@ -1450,6 +1493,16 @@ function getStrokeDashoffset(score: number): number {
 			.agent-logo--muse {
 				width: 28px;
 				height: 28px;
+			}
+
+			.agent-logo--claude {
+				width: 26px;
+				height: 26px;
+			}
+
+			.agent-logo--openai {
+				width: 32px;
+				height: 32px;
 			}
 
 			.ripple-ring-1 {
@@ -2658,5 +2711,94 @@ function getStrokeDashoffset(score: number): number {
 			}
 		});
 	})();
+</script>
+
+<script>
+	// Coin-flip the agent logos: every few seconds one circle turns edge-on, swaps its logo, and turns back.
+	const logosData = document.getElementById('agent-logos-data');
+	const logosRow = document.querySelector('.agent-logos-row');
+	const flips = Array.from(document.querySelectorAll<HTMLElement>('.agent-logo-flip'));
+
+	if (logosData && logosRow && flips.length) {
+		const logos: { name: string; light: string; dark: string; cls: string }[] = JSON.parse(logosData.textContent || '[]');
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const shown = flips.map((_, i) => i);
+		let lastSlot = -1;
+		let hovering = false;
+		let inView = false;
+
+		// Load every logo up front so a flip never shows an empty circle
+		logos.forEach((logo) => {
+			[logo.light, logo.dark].forEach((src) => {
+				const preload = new Image();
+				preload.src = src;
+			});
+		});
+
+		const setLogo = (flip: HTMLElement, logo: (typeof logos)[number]) => {
+			const [light, dark] = Array.from(flip.querySelectorAll('img'));
+			light.src = logo.light;
+			dark.src = logo.dark;
+			light.alt = dark.alt = logo.name;
+			light.className = `${logo.cls} logo-light`;
+			dark.className = `${logo.cls} logo-dark`;
+		};
+
+		const flipOnce = () => {
+			if (logos.length <= flips.length) return;
+			let slot = Math.floor(Math.random() * flips.length);
+			if (flips.length > 1 && slot === lastSlot) slot = (slot + 1) % flips.length;
+			lastSlot = slot;
+
+			const unused = logos.map((_, i) => i).filter((i) => !shown.includes(i));
+			const next = unused[Math.floor(Math.random() * unused.length)];
+			const flip = flips[slot];
+			const swap = () => {
+				setLogo(flip, logos[next]);
+				shown[slot] = next;
+			};
+
+			if (reduceMotion.matches) {
+				const fadeOut = flip.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
+				fadeOut.finished.then(() => {
+					swap();
+					const fadeIn = flip.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+					fadeOut.cancel();
+					return fadeIn.finished;
+				});
+				return;
+			}
+
+			const turn = (deg: number) => `perspective(400px) rotateY(${deg}deg)`;
+			const turnOut = flip.animate([{ transform: turn(0) }, { transform: turn(90) }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+			turnOut.finished.then(() => {
+				swap();
+				const turnIn = flip.animate([{ transform: turn(-90) }, { transform: turn(0) }], { duration: 220, easing: 'ease-out' });
+				turnOut.cancel();
+				return turnIn.finished;
+			});
+		};
+
+		logosRow.addEventListener('pointerenter', () => { hovering = true; });
+		logosRow.addEventListener('pointerleave', () => { hovering = false; });
+
+		const tick = () => {
+			if (!document.hidden && inView && !hovering) flipOnce();
+		};
+
+		// Start the clock when the row first scrolls into view, so nobody misses the first flip.
+		// Duet, Muse and Grok Bot show on load, and the first flip comes 1.5 seconds after the row is seen.
+		let started = false;
+		new IntersectionObserver(([entry]) => {
+			inView = entry.isIntersecting;
+			if (inView && !started) {
+				started = true;
+				setTimeout(() => {
+					tick();
+					setInterval(tick, 2500);
+				}, 1500);
+			}
+		}, { threshold: 0.2 }).observe(logosRow);
+	}
 </script>
 </Layout>
