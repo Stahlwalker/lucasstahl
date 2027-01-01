@@ -29,7 +29,7 @@ const quickReference = [
 	{ model: "Apple AFM 3", company: "Apple", bestFor: "On-device + cloud privacy", differentiator: "Five-model family spanning on-device and cloud — privacy-preserving inference for iOS/macOS", color: "#6b7280" },
 	{ model: "Sonar", company: "Perplexity", bestFor: "Search & research", differentiator: "Search-grounded, citation-first answers at 1,200 tok/s on Cerebras inference", color: "#22d3ee" },
 	{ model: "Jev", company: "TypeSafe AI", bestFor: "Structured decisions, not text", differentiator: "Not an LLM — outputs typed, schema-conformant decisions in parallel instead of generating text; 70-500ms, $0.042/M input, output free", color: "#94a3b8" },
-	{ model: "Composer 2.5", company: "Cursor", bestFor: "AI-native coding", differentiator: "Cursor's in-house model at $0.50/$2.50 per 1M, built on Kimi K2.5; Cursor joined SpaceX Aug 14", color: "#50e3c2" },
+	{ model: "Composer 2.5", company: "Grok Build", bestFor: "AI-native coding", differentiator: "Grok Build's in-house model at $0.50/$2.50 per 1M, built on Kimi K2.5; Cursor joined SpaceX Aug 14 and was renamed Grok Build Nov 30", color: "#50e3c2" },
 	{ model: "SWE-2 Flash", company: "Cognition", bestFor: "Fast, cheap coding agent", differentiator: "Nov 4; one-fifth the price and 3× the speed of SWE-2, now $0.10/$0.50 per 1M after free access ended Dec 4; Devin Desktop and CLI only; weights withheld over cyber risk", color: "#2dd4bf" },
 	{ model: "SubQ", company: "Subquadratic", bestFor: "Architecturally novel", differentiator: "First commercial subquadratic LLM — 12M token context at ~1/5th the compute cost of transformers", color: "#94a3b8" },
 ];
@@ -125,13 +125,13 @@ const frontierModels = [
 		bestFor: "High-volume classification, routing, and extraction where you need a typed decision, not prose"
 	},
 	{
-		name: "Composer 2.5 (Cursor)",
-		company: "Cursor",
+		name: "Composer 2.5 (Grok Build)",
+		company: "Grok Build",
 		location: "San Francisco",
 		color: "#50e3c2",
-		tagline: "Cursor's in-house coding model, built on Kimi K2.5 with Cursor's own post-training. Cursor became part of SpaceX on Aug 14, 2026.",
+		tagline: "Grok Build's in-house coding model, built on Kimi K2.5 with its own post-training. Grok Build was Cursor until Nov 30, 2026; Cursor became part of SpaceX on Aug 14.",
 		bullets: [
-			"Released May 18, 2026; $0.50/$2.50 per 1M",
+			"Released May 18, 2026; $0.50/$2.50 per 1M (Fast variant: $3/$15)",
 			"Trained with RL for complex, hundreds-of-steps tasks",
 			"Fast variant is the default; background agents run tasks autonomously"
 		],
@@ -514,7 +514,7 @@ const personalAgents = [
 	{ name: "Claude Duet", company: "Anthropic", color: "#c084fc", bestFor: "Proactive chief of staff", details: "Opus in Anthropic's cloud. Out of research preview since Dec 10; open to Pro, Max, Ultra, and Team plans in 150+ countries, not the EEA, UK, or Switzerland" },
 	{ name: "ChatGPT dots", company: "OpenAI", color: "#10b981", bestFor: "Always-on background agent", details: "GPT-6 Astra in OpenAI's cloud. Pro and Business Premium, first dot included; not in the EEA, UK, or Switzerland" },
 	{ name: "Gemini Spark", company: "Google", color: "#60a5fa", bestFor: "Ongoing tasks across Google apps", details: "Gemini in Google's cloud. Google AI Pro ($19.99/mo) and Ultra; not in the EEA, UK, or Switzerland" },
-	{ name: "Grok Bot", company: "xAI with Cursor", color: "#f97316", bestFor: "Named bots on a shared cloud computer", details: "Cursor-managed mix of xAI and third-party models, no model picker, on a shared Cursor-hosted cloud computer. Paid X Subscription plans, from $30/mo" },
+	{ name: "Grok Bot", company: "xAI", color: "#f97316", bestFor: "Named bots on a shared cloud computer", details: "Mix of xAI and third-party models, no model picker, on a shared cloud computer. Paid X Subscription plans, from $30/mo" },
 	{ name: "Devin Bots", company: "Cognition", color: "#2dd4bf", bestFor: "Engineering teammate that leads a team of Devins", details: "Persistent agent with its own memory and tools, announced Nov 17 at devin.ai/bots. Cognition hasn't published pricing or the underlying model" },
 	{ name: "Hermes Agent", company: "Nous Research", color: "#fbbf24", bestFor: "Open-source agent with persistent memory", details: "Self-hosted with your own model (Nous Portal, OpenRouter, OpenAI, or local). Free; model and hosting costs vary" },
 	{ name: "Instinct", company: "Spear Street Technology", color: "#94a3b8", bestFor: "An agent you text or call", details: "Reached by text or call. Invite-only beta, free for now" },
@@ -532,7 +532,7 @@ const scenarios = [
 			{ task: "Debug a complex codebase", model: "Claude Opus 5.6", color: "#c084fc" },
 			{ task: "Generate unit tests and docs", model: "GPT-5.x", color: "#10b981" },
 			{ task: "Rapid UI prototyping", model: "GPT-5.x", color: "#10b981" },
-			{ task: "Background agents for parallel development", model: "Composer 2.5 (Cursor)", color: "#50e3c2" },
+			{ task: "Background agents for parallel development", model: "Composer 2.5 (Grok Build)", color: "#50e3c2" },
 			{ task: "Open-source agentic coding", model: "Kimi K3.1", color: "#ff6b6b" },
 		]
 	},
@@ -608,7 +608,7 @@ const scenarios = [
 		"@context": "https://schema.org",
 		"@type": "Article",
 		"headline": "AI Models Guide 2026 — Every Major Model Compared",
-		"description": "A quick-reference to the major AI models in 2026. Claude Opus 5.6, Claude Fable 5.2, GPT-6.3 Astra, GPT-6.2 Sol, GPT-5.5 and GPT-5.5 Instant, Gemini 4 Neon, Gemini 4 Argon, Gemini 4 Carbon, Gemini Helium, Gemini Omni, Grok 4.7, Grok 4 Heavy, Cursor Composer 2.5, SubQ, Llama 4, Amazon Nova 2, DeepSeek V4, MiniMax M3.1 Flash, Kimi K3.1 Pro, GLM-5.3, Muse Ember, SWE-2 Flash, Mistral, Qwen4-Max, Gemma 4, Microsoft MAI Code 2, plus restricted cyber models GPT-5.5-Cyber, Claude Mythos 5.2, and Gemini 3.8 Flash Cyber.",
+		"description": "A quick-reference to the major AI models in 2026. Claude Opus 5.6, Claude Fable 5.2, GPT-6.3 Astra, GPT-6.2 Sol, GPT-5.5 and GPT-5.5 Instant, Gemini 4 Neon, Gemini 4 Argon, Gemini 4 Carbon, Gemini Helium, Gemini Omni, Grok 4.7, Grok 4 Heavy, Grok Build Composer 2.5, SubQ, Llama 4, Amazon Nova 2, DeepSeek V4, MiniMax M3.1 Flash, Kimi K3.1 Pro, GLM-5.3, Muse Ember, SWE-2 Flash, Mistral, Qwen4-Max, Gemma 4, Microsoft MAI Code 2, plus restricted cyber models GPT-5.5-Cyber, Claude Mythos 5.2, and Gemini 3.8 Flash Cyber.",
 		"author": {
 			"@type": "Person",
 			"name": "Luke Stahl",
@@ -620,12 +620,12 @@ const scenarios = [
 			"url": "https://lukestahl.io/"
 		},
 		"datePublished": "2026-03-10",
-		"dateModified": "2026-12-27",
+		"dateModified": "2027-01-01",
 		"mainEntityOfPage": {
 			"@type": "WebPage",
 			"@id": "https://lukestahl.io/ai-models-guide/"
 		},
-		"keywords": "AI models, personal AI agents, Claude Duet, ChatGPT dots, Gemini Spark, Grok Bot, Devin Bots, Hermes Agent, Instinct, OpenClaw, Claude Opus 5.6, Claude Opus 5, Claude Sonnet 5.6, Claude Haiku 5.5, Claude Fable 5.2, Claude Mythos 5.2, GPT-6.3 Astra, GPT-6.2 Sol, GPT-6 Astra, GPT-5.5, GPT-5.5 Instant, Gemini 4 Neon, Gemini 4 Argon, Gemini 4 Carbon, Gemini Helium, Gemini 3.8 Flash Cyber, Gemini 3.5 Flash-Lite, Gemini Omni, Grok 4.7, Grok 4 Heavy, Cursor Composer 2.5, SubQ, Llama 4, Meta Muse Wonder, Muse Spark 1.3, Muse Ember, Muse Spark Open, Muse Code, Amazon Nova 2, DeepSeek V4, MiniMax M3, MiniMax M3.1 Flash, Mistral Large 4, Mistral Small 4, Mistral Medium 3.5, Qwen 4, Qwen4-Max, Qwen3.8-Max, Qwen3.8-27B, Qwen3 Coder Next, Gemma 4, Microsoft MAI, MAI Code 2, Phi-4-reasoning, Cohere Command A+, Kimi K3.1 Pro, GLM-5.3, GLM-5.3-Flash, SWE-2 Flash, Cognition, NVIDIA Nemotron 3 Ultra 550B, GPT-5.5-Cyber, Apple AFM 3, AI comparison, LLM guide 2026"
+		"keywords": "AI models, personal AI agents, Claude Duet, ChatGPT dots, Gemini Spark, Grok Bot, Devin Bots, Hermes Agent, Instinct, OpenClaw, Claude Opus 5.6, Claude Opus 5, Claude Sonnet 5.6, Claude Haiku 5.5, Claude Fable 5.2, Claude Mythos 5.2, GPT-6.3 Astra, GPT-6.2 Sol, GPT-6 Astra, GPT-5.5, GPT-5.5 Instant, Gemini 4 Neon, Gemini 4 Argon, Gemini 4 Carbon, Gemini Helium, Gemini 3.8 Flash Cyber, Gemini 3.5 Flash-Lite, Gemini Omni, Grok 4.7, Grok 4 Heavy, Grok Build Composer 2.5, SubQ, Llama 4, Meta Muse Wonder, Muse Spark 1.3, Muse Ember, Muse Spark Open, Muse Code, Amazon Nova 2, DeepSeek V4, MiniMax M3, MiniMax M3.1 Flash, Mistral Large 4, Mistral Small 4, Mistral Medium 3.5, Qwen 4, Qwen4-Max, Qwen3.8-Max, Qwen3.8-27B, Qwen3 Coder Next, Gemma 4, Microsoft MAI, MAI Code 2, Phi-4-reasoning, Cohere Command A+, Kimi K3.1 Pro, GLM-5.3, GLM-5.3-Flash, SWE-2 Flash, Cognition, NVIDIA Nemotron 3 Ultra 550B, GPT-5.5-Cyber, Apple AFM 3, AI comparison, LLM guide 2026"
 	})} />
 
 	<!-- JSON-LD: BreadcrumbList -->
@@ -649,7 +649,7 @@ const scenarios = [
 			<section class="hero">
 				<h1 class="hero-title">AI Models<br/><span class="hero-title-accent">Guide</span></h1>
 				<p class="hero-subtitle">A quick-reference to the major AI models, who makes them, and what they do best.</p>
-				<div class="hero-badge">Updated December 27, 2026</div>
+				<div class="hero-badge">Updated January 1, 2027</div>
 			</section>
 
 			<div class="guide-layout">
